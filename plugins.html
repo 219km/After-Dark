@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AFTER DARK | Plugins</title>
+<title>AFTER DARK | Plugin Hub</title>
 
 <style>
 * {
@@ -37,7 +37,8 @@ header p {
 }
 
 h2 {
-  margin: 25px 0 15px;
+  margin: 28px 0 15px;
+  color: #d6a0ff;
 }
 
 .plugin-grid {
@@ -68,7 +69,7 @@ h2 {
 .plugin button {
   width: 100%;
   padding: 12px;
-  margin-top: 18px;
+  margin-top: 12px;
   border: none;
   border-radius: 8px;
   background: #ff315e;
@@ -80,6 +81,11 @@ h2 {
 .plugin button.installed {
   background: #392744;
   color: #d6a0ff;
+}
+
+.plugin button.open {
+  background: #d6a0ff;
+  color: #09050e;
 }
 
 #installedList {
@@ -113,37 +119,51 @@ h2 {
 <a class="back" href="index.html">← Back to AFTER DARK</a>
 
 <script>
+
 const plugins = [
   {
     id: "profile-fx",
     name: "PROFILE FX",
-    description: "Customize your profile with themes, banners, frames and animations."
+    description: "Customize your profile with themes, borders and backgrounds.",
+    page: "profile-fx.html"
   },
   {
     id: "chat-fx",
     name: "CHAT FX",
-    description: "Customize your chats with colors, message bubbles and themes."
+    description: "Customize your chats with colors, message bubbles and themes.",
+    page: null
   },
   {
     id: "after-beats",
     name: "AFTER BEATS",
-    description: "A personal music player and profile music displays."
+    description: "A personal music player and profile music displays.",
+    page: null
   },
   {
     id: "trophy-room",
     name: "TROPHY ROOM",
-    description: "Showcase your achievements, rare badges and gaming records."
+    description: "Showcase your achievements, rare badges and gaming records.",
+    page: null
   },
   {
     id: "status-plus",
     name: "STATUS+",
-    description: "Custom statuses, activity displays and profile widgets."
+    description: "Custom statuses, activity displays and profile widgets.",
+    page: null
   }
 ];
 
-let installed = JSON.parse(
-  localStorage.getItem("afterDarkPlugins") || "[]"
-);
+let installed = [];
+
+try {
+  installed = JSON.parse(
+    localStorage.getItem("afterDarkPlugins") || "[]"
+  );
+
+  if (!Array.isArray(installed)) installed = [];
+} catch (error) {
+  installed = [];
+}
 
 function save() {
   localStorage.setItem(
@@ -160,6 +180,7 @@ function render() {
   list.innerHTML = "";
 
   plugins.forEach(plugin => {
+
     const isInstalled = installed.includes(plugin.id);
 
     const card = document.createElement("div");
@@ -171,13 +192,22 @@ function render() {
     const description = document.createElement("p");
     description.textContent = plugin.description;
 
-    const button = document.createElement("button");
-    button.textContent = isInstalled ? "INSTALLED" : "INSTALL";
-    if (isInstalled) button.classList.add("installed");
+    const installButton = document.createElement("button");
 
-    button.onclick = () => {
-      if (isInstalled) {
-        installed = installed.filter(id => id !== plugin.id);
+    installButton.textContent = isInstalled
+      ? "UNINSTALL"
+      : "INSTALL";
+
+    if (isInstalled) {
+      installButton.classList.add("installed");
+    }
+
+    installButton.onclick = () => {
+
+      if (installed.includes(plugin.id)) {
+        installed = installed.filter(
+          id => id !== plugin.id
+        );
       } else {
         installed.push(plugin.id);
       }
@@ -186,7 +216,29 @@ function render() {
       render();
     };
 
-    card.append(title, description, button);
+    card.append(title, description, installButton);
+
+    if (isInstalled && plugin.page) {
+
+      const openButton = document.createElement("button");
+
+      openButton.textContent = "OPEN PLUGIN";
+      openButton.className = "open";
+
+      openButton.onclick = () => {
+        window.location.href = plugin.page;
+      };
+
+      card.appendChild(openButton);
+    }
+
+    if (isInstalled && !plugin.page) {
+      const comingSoon = document.createElement("p");
+      comingSoon.textContent = "Plugin coming soon.";
+      comingSoon.style.marginTop = "12px";
+      card.appendChild(comingSoon);
+    }
+
     grid.appendChild(card);
 
     if (isInstalled) {
@@ -194,6 +246,7 @@ function render() {
       item.textContent = "✓ " + plugin.name;
       list.appendChild(item);
     }
+
   });
 
   if (installed.length === 0) {
@@ -202,6 +255,7 @@ function render() {
 }
 
 render();
+
 </script>
 
 </body>
