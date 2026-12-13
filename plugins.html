@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFTER DARK | Plugins</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #09050e;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 25px;
+}
+
+header {
+  padding: 20px 0;
+  border-bottom: 1px solid #302039;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  color: #ff315e;
+  letter-spacing: 4px;
+}
+
+header p {
+  color: #a99aaf;
+  margin-top: 8px;
+}
+
+h2 {
+  margin: 25px 0 15px;
+}
+
+.plugin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.plugin {
+  background: #140d1c;
+  border: 1px solid #35213f;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.plugin h3 {
+  color: #d6a0ff;
+  margin-bottom: 10px;
+}
+
+.plugin p {
+  color: #b9aebe;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 60px;
+}
+
+.plugin button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 8px;
+  background: #ff315e;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.plugin button.installed {
+  background: #392744;
+  color: #d6a0ff;
+}
+
+#installedList {
+  color: #b9aebe;
+  line-height: 2;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 30px;
+  color: #d6a0ff;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>AFTER DARK</h1>
+  <p>PLUGIN HUB · Customize your experience.</p>
+</header>
+
+<h2>Featured Plugins</h2>
+
+<div class="plugin-grid" id="pluginGrid"></div>
+
+<h2>My Installed Plugins</h2>
+<div id="installedList">No plugins installed yet.</div>
+
+<a class="back" href="index.html">← Back to AFTER DARK</a>
+
+<script>
+const plugins = [
+  {
+    id: "profile-fx",
+    name: "PROFILE FX",
+    description: "Customize your profile with themes, banners, frames and animations."
+  },
+  {
+    id: "chat-fx",
+    name: "CHAT FX",
+    description: "Customize your chats with colors, message bubbles and themes."
+  },
+  {
+    id: "after-beats",
+    name: "AFTER BEATS",
+    description: "A personal music player and profile music displays."
+  },
+  {
+    id: "trophy-room",
+    name: "TROPHY ROOM",
+    description: "Showcase your achievements, rare badges and gaming records."
+  },
+  {
+    id: "status-plus",
+    name: "STATUS+",
+    description: "Custom statuses, activity displays and profile widgets."
+  }
+];
+
+let installed = JSON.parse(
+  localStorage.getItem("afterDarkPlugins") || "[]"
+);
+
+function save() {
+  localStorage.setItem(
+    "afterDarkPlugins",
+    JSON.stringify(installed)
+  );
+}
+
+function render() {
+  const grid = document.getElementById("pluginGrid");
+  const list = document.getElementById("installedList");
+
+  grid.innerHTML = "";
+  list.innerHTML = "";
+
+  plugins.forEach(plugin => {
+    const isInstalled = installed.includes(plugin.id);
+
+    const card = document.createElement("div");
+    card.className = "plugin";
+
+    const title = document.createElement("h3");
+    title.textContent = plugin.name;
+
+    const description = document.createElement("p");
+    description.textContent = plugin.description;
+
+    const button = document.createElement("button");
+    button.textContent = isInstalled ? "INSTALLED" : "INSTALL";
+    if (isInstalled) button.classList.add("installed");
+
+    button.onclick = () => {
+      if (isInstalled) {
+        installed = installed.filter(id => id !== plugin.id);
+      } else {
+        installed.push(plugin.id);
+      }
+
+      save();
+      render();
+    };
+
+    card.append(title, description, button);
+    grid.appendChild(card);
+
+    if (isInstalled) {
+      const item = document.createElement("p");
+      item.textContent = "✓ " + plugin.name;
+      list.appendChild(item);
+    }
+  });
+
+  if (installed.length === 0) {
+    list.textContent = "No plugins installed yet.";
+  }
+}
+
+render();
+</script>
+
+</body>
+</html>
