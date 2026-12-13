@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFTER DARK | PROFILE FX</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #09050e;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 22px;
+}
+
+header {
+  margin-bottom: 28px;
+}
+
+header h1 {
+  color: #ff315e;
+  letter-spacing: 3px;
+}
+
+header p {
+  color: #a99aaf;
+  margin-top: 8px;
+}
+
+h2 {
+  color: #d6a0ff;
+  margin: 25px 0 14px;
+}
+
+.preview {
+  background: linear-gradient(135deg, #25102f, #100914);
+  border: 2px solid #d6a0ff;
+  border-radius: 16px;
+  padding: 25px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.avatar {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #392744;
+  border: 3px solid #ff315e;
+  margin: 0 auto 15px;
+}
+
+.preview h3 {
+  font-size: 21px;
+}
+
+.preview p {
+  color: #c4b5ca;
+  margin-top: 8px;
+}
+
+.section {
+  background: #140d1c;
+  border: 1px solid #35213f;
+  border-radius: 13px;
+  padding: 18px;
+  margin-top: 16px;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.choice {
+  background: #24172e;
+  color: white;
+  border: 1px solid #594267;
+  border-radius: 9px;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.choice.active {
+  border: 2px solid #ff315e;
+  background: #39213e;
+}
+
+.color {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid white;
+  cursor: pointer;
+}
+
+button.save {
+  width: 100%;
+  background: #ff315e;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.back {
+  display: block;
+  margin-top: 25px;
+  color: #d6a0ff;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>PROFILE FX</h1>
+  <p>Make your profile yours.</p>
+</header>
+
+<h2>Live Preview</h2>
+
+<div class="preview" id="preview">
+  <div class="avatar"></div>
+  <h3>AFTER DARK PLAYER</h3>
+  <p>Customize your profile appearance.</p>
+</div>
+
+<div class="section">
+  <h2>Profile Themes</h2>
+  <div class="choices" id="themes">
+    <button class="choice active" data-theme="purple">Midnight</button>
+    <button class="choice" data-theme="red">Blood Moon</button>
+    <button class="choice" data-theme="black">Shadow</button>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Profile Borders</h2>
+  <div class="choices" id="borders">
+    <button class="choice active" data-border="purple">Purple Glow</button>
+    <button class="choice" data-border="red">Red Glow</button>
+    <button class="choice" data-border="white">Silver</button>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Profile Background</h2>
+  <div class="choices" id="backgrounds">
+    <button class="choice active" data-bg="midnight">Midnight</button>
+    <button class="choice" data-bg="darkred">Dark Red</button>
+    <button class="choice" data-bg="night">Nightfall</button>
+  </div>
+</div>
+
+<button class="save" onclick="saveProfile()">SAVE CUSTOMIZATION</button>
+
+<a class="back" href="profile.html">← Back to Profile</a>
+
+<script>
+const settings = {
+  theme: "purple",
+  border: "purple",
+  background: "midnight"
+};
+
+const colors = {
+  purple: "#d6a0ff",
+  red: "#ff315e",
+  black: "#55515d",
+  white: "#eeeeee"
+};
+
+const backgrounds = {
+  midnight: "linear-gradient(135deg, #25102f, #100914)",
+  darkred: "linear-gradient(135deg, #490d20, #100509)",
+  night: "linear-gradient(135deg, #101827, #080b12)"
+};
+
+function selectOption(group, setting) {
+  document.querySelectorAll("#" + group + " .choice").forEach(button => {
+    button.addEventListener("click", () => {
+      settings[setting] = button.dataset[setting === "background" ? "bg" : setting];
+
+      document.querySelectorAll("#" + group + " .choice").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      updatePreview();
+    });
+  });
+}
+
+function updatePreview() {
+  const preview = document.getElementById("preview");
+  preview.style.background = backgrounds[settings.background];
+  preview.style.borderColor = colors[settings.border];
+  preview.querySelector(".avatar").style.borderColor = colors[settings.theme];
+  preview.style.boxShadow = "0 0 18px " + colors[settings.border] + "55";
+}
+
+function saveProfile() {
+  localStorage.setItem("afterDarkProfileFX", JSON.stringify(settings));
+  alert("PROFILE FX customization saved!");
+}
+
+function loadProfile() {
+  const saved = JSON.parse(localStorage.getItem("afterDarkProfileFX") || "null");
+
+  if (saved) {
+    Object.assign(settings, saved);
+  }
+
+  document.querySelectorAll(".choice").forEach(button => {
+    const key = button.dataset.theme ? "theme" :
+                button.dataset.border ? "border" : "background";
+    const value = button.dataset[key === "background" ? "bg" : key];
+
+    if (settings[key] === value) {
+      button.classList.add("active");
+    } else {
+      button.classList.remove("active");
+    }
+  });
+
+  updatePreview();
+}
+
+selectOption("themes", "theme");
+selectOption("borders", "border");
+selectOption("backgrounds", "background");
+
+loadProfile();
+</script>
+
+</body>
+</html>
