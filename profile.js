@@ -47,11 +47,8 @@ const defaultFX = {
   backgroundColor: "#171020",
   accentColor: "#ff315e",
   frame: "normal",
-  bannerURL: "",
-  theme: "default"
+  bannerURL: ""
 };
-
-// PUBLISH PUBLIC PROFILE
 
 async function publishProfile() {
   if (!currentUser) return;
@@ -70,9 +67,7 @@ async function publishProfile() {
   );
 }
 
-// LOGIN CHECK
-
-onAuthStateChanged(auth, async (user) => {
+onAuthStateChanged(auth, async user => {
   if (!user) {
     window.location.href = "account.html";
     return;
@@ -81,8 +76,7 @@ onAuthStateChanged(auth, async (user) => {
   currentUser = user;
 
   try {
-    const userRef = doc(db, "users", user.uid);
-    const snapshot = await getDoc(userRef);
+    const snapshot = await getDoc(doc(db, "users", user.uid));
 
     if (!snapshot.exists()) {
       message.textContent = "Profile not found.";
@@ -96,10 +90,10 @@ onAuthStateChanged(auth, async (user) => {
       ...(profileData.profileFX || {})
     };
 
-    await publishProfile();
-
     showProfile();
     showAccountInfo();
+
+    await publishProfile();
 
   } catch (error) {
     message.textContent = error.message;
@@ -120,15 +114,22 @@ function applyProfileFX() {
     profileCard.style.setProperty("--profile-accent", fx.accentColor);
 
     profileCard.style.boxShadow = "none";
+    profileCard.style.outline = "none";
 
     if (fx.frame === "glow") {
       profileCard.style.boxShadow =
-        `0 0 25px ${fx.accentColor}55`;
+        `0 0 25px ${fx.accentColor}77`;
     }
 
     if (fx.frame === "neon") {
       profileCard.style.boxShadow =
-        `0 0 12px ${fx.accentColor}, 0 0 30px ${fx.accentColor}66`;
+        `0 0 12px ${fx.accentColor}, 0 0 30px ${fx.accentColor}99`;
+    }
+
+    if (fx.frame === "double") {
+      profileCard.style.outline =
+        `3px double ${fx.accentColor}`;
+      profileCard.style.outlineOffset = "4px";
     }
   }
 
@@ -136,11 +137,6 @@ function applyProfileFX() {
     profileImage.style.borderColor = fx.accentColor;
     profileImage.style.boxShadow =
       `0 0 20px ${fx.accentColor}66`;
-
-    profileImage.style.outline =
-      fx.frame === "double"
-        ? `3px double ${fx.accentColor}`
-        : "none";
   }
 
   if (profileBanner) {
@@ -158,14 +154,12 @@ function applyProfileFX() {
 // SHOW PROFILE
 
 function showProfile() {
-  profileName.textContent =
-    profileData.displayName || "Player";
+  profileName.textContent = profileData.displayName || "Player";
 
   profileUsername.textContent =
     "@" + (profileData.username || "");
 
-  profileBio.textContent =
-    profileData.bio || "";
+  profileBio.textContent = profileData.bio || "";
 
   editName.value = profileData.displayName || "";
   editUsername.value = profileData.username || "";
@@ -178,7 +172,7 @@ function showProfile() {
   applyProfileFX();
 }
 
-// SHOW ACCOUNT INFORMATION
+// ACCOUNT INFORMATION
 
 function showAccountInfo() {
   if (!currentUser || !accountInfo) return;
@@ -225,9 +219,7 @@ saveButton.addEventListener("click", async () => {
       bio
     });
 
-    await updateProfile(currentUser, {
-      displayName
-    });
+    await updateProfile(currentUser, { displayName });
 
     profileData = {
       ...profileData,
@@ -248,7 +240,7 @@ saveButton.addEventListener("click", async () => {
   saveButton.disabled = false;
 });
 
-// UPLOAD PROFILE PICTURE OR BANNER
+// IMAGE UPLOADS
 
 async function uploadImage(file, field) {
   if (!currentUser || !file) return;
@@ -282,9 +274,7 @@ async function uploadImage(file, field) {
     const result = await response.json();
 
     if (!response.ok) {
-      throw new Error(
-        result.error?.message || "Upload failed."
-      );
+      throw new Error(result.error?.message || "Upload failed.");
     }
 
     const imageUrl = result.secure_url;
@@ -317,11 +307,7 @@ bannerInput.addEventListener("change", () => {
 // LOG OUT
 
 logoutButton.addEventListener("click", async () => {
-  const confirmed = confirm(
-    "Are you sure you want to log out?"
-  );
-
-  if (!confirmed) return;
+  if (!confirm("Are you sure you want to log out?")) return;
 
   try {
     await signOut(auth);
@@ -348,4 +334,4 @@ deleteAccountButton.addEventListener("click", () => {
   }
 });
 
-console.log("AFTER DARK PROFILE FX SYSTEM LOADED");
+console.log("AFTER DARK PROFILE FX LOADED");
