@@ -4,100 +4,328 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AFTER DARK | Plugin Hub</title>
+<title>Plugin Hub | AFTER DARK</title>
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#09050e">
 
 <style>
+:root {
+  --bg: #09050e;
+  --panel: #100914;
+  --panel2: #171020;
+  --red: #ff315e;
+  --purple: #d6a0ff;
+  --muted: #9990a3;
+  --border: #302038;
+}
+
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
-  background: #09050e;
+  background: var(--bg);
   color: white;
   font-family: Arial, sans-serif;
-  padding: 25px;
+  margin: 0;
 }
 
-header {
-  padding: 20px 0;
-  border-bottom: 1px solid #302039;
-  margin-bottom: 30px;
+nav {
+  display: flex;
+  overflow-x: auto;
+  justify-content: center;
+  gap: 20px;
+  padding: 16px;
+  white-space: nowrap;
 }
 
-header h1 {
-  color: #ff315e;
-  letter-spacing: 4px;
-}
-
-header p {
-  color: #a99aaf;
-  margin-top: 8px;
-}
-
-h2 {
-  margin: 28px 0 15px;
+nav a {
   color: #d6a0ff;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+nav a:hover {
+  color: var(--red);
+}
+
+.hub {
+  max-width: 1200px;
+  margin: auto;
+  padding: 25px 20px 70px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 55px 30px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 85% 20%, #52204c55, transparent 40%),
+    linear-gradient(135deg, #190d20, #09050e);
+}
+
+.hero-label {
+  color: var(--red);
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.hero h2 {
+  font-size: clamp(30px, 6vw, 52px);
+  letter-spacing: 4px;
+  margin: 18px 0 10px;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 35px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.stat strong {
+  display: block;
+  font-size: 24px;
+  color: var(--purple);
+}
+
+.stat span {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.section {
+  margin-top: 45px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: 19px;
+  letter-spacing: 2px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.search-box {
+  width: 100%;
+  max-width: 500px;
+  background: var(--panel);
+  color: white;
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 9px;
+  outline: none;
+}
+
+.search-box:focus {
+  border-color: var(--red);
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 15px 0;
+}
+
+.filter-btn {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 10px 17px;
+  border-radius: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: #351326;
+  color: white;
+  border-color: var(--red);
 }
 
 .plugin-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
   gap: 18px;
 }
 
-.plugin {
-  background: #140d1c;
-  border: 1px solid #35213f;
-  border-radius: 15px;
-  padding: 20px;
+.plugin-card {
+  background: linear-gradient(145deg, #171020, #0d0812);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  transition: 0.25s;
 }
 
-.plugin h3 {
-  color: #d6a0ff;
-  margin-bottom: 10px;
+.plugin-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--red);
+  box-shadow: 0 10px 35px #ff315e18;
 }
 
-.plugin p {
-  color: #b9aebe;
-  font-size: 14px;
-  line-height: 1.5;
+.plugin-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #30142b;
+  color: var(--purple);
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.plugin-tag {
+  font-size: 10px;
+  color: var(--red);
+  letter-spacing: 2px;
+}
+
+.plugin-card h3 {
+  letter-spacing: 1px;
+  font-size: 17px;
+}
+
+.plugin-card p {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 13px;
   min-height: 60px;
 }
 
-.plugin button {
-  width: 100%;
-  padding: 12px;
-  margin-top: 12px;
-  border: none;
-  border-radius: 8px;
-  background: #ff315e;
-  color: white;
+.plugin-meta {
+  color: #887d91;
+  font-size: 11px;
+  margin: 17px 0;
+}
+
+.plugin-actions {
+  display: flex;
+  gap: 9px;
+}
+
+.plugin-actions button {
+  flex: 1;
+  padding: 11px 8px;
+  border-radius: 7px;
+  cursor: pointer;
   font-weight: bold;
+  font-size: 11px;
+}
+
+.install-btn {
+  background: var(--red);
+  color: white;
+  border: none;
+}
+
+.remove-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: #aaa;
+}
+
+.details-btn {
+  background: transparent;
+  color: var(--purple);
+  border: 1px solid var(--border);
+}
+
+.installed-label {
+  color: #a9e6b4;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 45px 10px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000c;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: #140d1a;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  width: 100%;
+  max-width: 480px;
+}
+
+.modal-content h2 {
+  color: var(--purple);
+}
+
+.modal-content p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.modal-close {
+  float: right;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 24px;
   cursor: pointer;
 }
 
-.plugin button.installed {
-  background: #392744;
-  color: #d6a0ff;
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 35px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  letter-spacing: 2px;
 }
 
-.plugin button.open {
-  background: #d6a0ff;
-  color: #09050e;
-}
+@media(max-width:600px) {
+  .hero {
+    padding: 35px 20px;
+  }
 
-#installedList {
-  color: #b9aebe;
-  line-height: 2;
-}
+  .hero-stats {
+    gap: 20px;
+  }
 
-.back {
-  display: inline-block;
-  margin-top: 30px;
-  color: #d6a0ff;
-  text-decoration: none;
+  .plugin-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
@@ -106,17 +334,104 @@ h2 {
 
 <header>
   <h1>AFTER DARK</h1>
-  <p>PLUGIN HUB · Customize your experience.</p>
+  <p>WELCOME TO THE UNKNOWN.</p>
 </header>
 
-<h2>Featured Plugins</h2>
+<nav>
+  <a href="index.html">HOME</a>
+  <a href="discover.html">DISCOVER</a>
+  <a href="jjk.html">JUJUTSU KAISEN</a>
+  <a href="fnaf.html">FNAF</a>
+  <a href="arcade.html">ARCADE</a>
+  <a href="plugins.html">PLUGINS</a>
+  <a href="profile.html">PROFILE</a>
+</nav>
 
-<div class="plugin-grid" id="pluginGrid"></div>
+<main class="hub">
 
-<h2>My Installed Plugins</h2>
-<div id="installedList">No plugins installed yet.</div>
+  <section class="hero">
+    <span class="hero-label">AFTER DARK EXTENSIONS</span>
 
-<a class="back" href="index.html">← Back to AFTER DARK</a>
+    <h2>THE PLUGIN HUB</h2>
+
+    <p>
+      Customize your experience.
+      Discover new features.
+      Make AFTER DARK your own.
+    </p>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <strong id="totalPlugins">5</strong>
+        <span>AVAILABLE</span>
+      </div>
+
+      <div class="stat">
+        <strong id="installedCount">0</strong>
+        <span>INSTALLED</span>
+      </div>
+
+      <div class="stat">
+        <strong>∞</strong>
+        <span>POSSIBILITIES</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2>DISCOVER PLUGINS</h2>
+      <p>FIND YOUR NEXT UPGRADE</p>
+    </div>
+
+    <input
+      class="search-box"
+      id="searchInput"
+      placeholder="Search plugins..."
+      type="search"
+    >
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">ALL</button>
+      <button class="filter-btn" data-filter="profile">PROFILE</button>
+      <button class="filter-btn" data-filter="social">SOCIAL</button>
+      <button class="filter-btn" data-filter="music">MUSIC</button>
+      <button class="filter-btn" data-filter="gaming">GAMING</button>
+      <button class="filter-btn" data-filter="installed">INSTALLED</button>
+    </div>
+
+    <div class="plugin-grid" id="pluginGrid"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2>YOUR INSTALLED PLUGINS</h2>
+      <p>MANAGE YOUR EXTENSIONS</p>
+    </div>
+
+    <div class="plugin-grid" id="installedGrid"></div>
+  </section>
+
+</main>
+
+<div class="modal" id="pluginModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <span class="plugin-tag">PLUGIN INFORMATION</span>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDescription"></p>
+    <p id="modalCategory"></p>
+    <button class="install-btn" id="modalInstall"
+      style="padding:12px 20px;border-radius:7px;border:0;cursor:pointer;">
+      INSTALL
+    </button>
+  </div>
+</div>
+
+<footer>
+  AFTER DARK © 2026
+  <p>WELCOME TO THE UNKNOWN.</p>
+</footer>
 
 <script>
 
@@ -124,137 +439,287 @@ const plugins = [
   {
     id: "profile-fx",
     name: "PROFILE FX",
-    description: "Customize your profile with themes, borders and backgrounds.",
-    page: "profile-fx.html"
+    icon: "✧",
+    category: "profile",
+    description: "Transform your profile with custom banners, frames, animations and unique visual styles.",
+    details: "PROFILE FX gives players more ways to express themselves. Customize profile appearances and unlock special visual styles.",
+    tag: "POPULAR"
   },
+
   {
     id: "chat-fx",
     name: "CHAT FX",
-    description: "Customize your chats with colors, message bubbles and themes.",
-    page: null
+    icon: "◇",
+    category: "social",
+    description: "Customize your conversations with different chat bubbles, message colors and themes.",
+    details: "CHAT FX introduces personalized messaging appearances and additional chat customization.",
+    tag: "SOCIAL"
   },
+
   {
     id: "after-beats",
     name: "AFTER BEATS",
-    description: "A personal music player and profile music displays.",
-    page: null
+    icon: "♫",
+    category: "music",
+    description: "Add music features and personal music displays to your AFTER DARK profile.",
+    details: "AFTER BEATS is designed for personal music displays and music-related profile customization.",
+    tag: "FEATURED"
   },
+
   {
     id: "trophy-room",
     name: "TROPHY ROOM",
-    description: "Showcase your achievements, rare badges and gaming records.",
-    page: null
+    icon: "♛",
+    category: "gaming",
+    description: "Display achievements, rare badges, game records and your biggest accomplishments.",
+    details: "TROPHY ROOM gives players a place to showcase achievements earned throughout AFTER DARK.",
+    tag: "GAMING"
   },
+
   {
     id: "status-plus",
     name: "STATUS+",
-    description: "Custom statuses, activity displays and profile widgets.",
-    page: null
+    icon: "◈",
+    category: "social",
+    description: "Create custom statuses, activity displays and personalized profile widgets.",
+    details: "STATUS+ expands your profile with custom activity information and status customization.",
+    tag: "NEW"
   }
 ];
 
-let installed = [];
+let activeFilter = "all";
+let selectedPlugin = null;
 
-try {
-  installed = JSON.parse(
-    localStorage.getItem("afterDarkPlugins") || "[]"
-  );
+function getInstalled() {
+  try {
+    const data = JSON.parse(
+      localStorage.getItem("afterDarkPlugins") || "[]"
+    );
 
-  if (!Array.isArray(installed)) installed = [];
-} catch (error) {
-  installed = [];
-}
-
-function save() {
-  localStorage.setItem(
-    "afterDarkPlugins",
-    JSON.stringify(installed)
-  );
-}
-
-function render() {
-  const grid = document.getElementById("pluginGrid");
-  const list = document.getElementById("installedList");
-
-  grid.innerHTML = "";
-  list.innerHTML = "";
-
-  plugins.forEach(plugin => {
-
-    const isInstalled = installed.includes(plugin.id);
-
-    const card = document.createElement("div");
-    card.className = "plugin";
-
-    const title = document.createElement("h3");
-    title.textContent = plugin.name;
-
-    const description = document.createElement("p");
-    description.textContent = plugin.description;
-
-    const installButton = document.createElement("button");
-
-    installButton.textContent = isInstalled
-      ? "UNINSTALL"
-      : "INSTALL";
-
-    if (isInstalled) {
-      installButton.classList.add("installed");
-    }
-
-    installButton.onclick = () => {
-
-      if (installed.includes(plugin.id)) {
-        installed = installed.filter(
-          id => id !== plugin.id
-        );
-      } else {
-        installed.push(plugin.id);
-      }
-
-      save();
-      render();
-    };
-
-    card.append(title, description, installButton);
-
-    if (isInstalled && plugin.page) {
-
-      const openButton = document.createElement("button");
-
-      openButton.textContent = "OPEN PLUGIN";
-      openButton.className = "open";
-
-      openButton.onclick = () => {
-        window.location.href = plugin.page;
-      };
-
-      card.appendChild(openButton);
-    }
-
-    if (isInstalled && !plugin.page) {
-      const comingSoon = document.createElement("p");
-      comingSoon.textContent = "Plugin coming soon.";
-      comingSoon.style.marginTop = "12px";
-      card.appendChild(comingSoon);
-    }
-
-    grid.appendChild(card);
-
-    if (isInstalled) {
-      const item = document.createElement("p");
-      item.textContent = "✓ " + plugin.name;
-      list.appendChild(item);
-    }
-
-  });
-
-  if (installed.length === 0) {
-    list.textContent = "No plugins installed yet.";
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
   }
 }
 
-render();
+function saveInstalled(data) {
+  localStorage.setItem(
+    "afterDarkPlugins",
+    JSON.stringify(data)
+  );
+
+  updateStats();
+  renderPlugins();
+}
+
+function updateStats() {
+  document.getElementById("totalPlugins").textContent =
+    plugins.length;
+
+  document.getElementById("installedCount").textContent =
+    getInstalled().length;
+}
+
+function installPlugin(id) {
+  const installed = getInstalled();
+
+  if (!installed.includes(id)) {
+    installed.push(id);
+    saveInstalled(installed);
+  }
+}
+
+function uninstallPlugin(id) {
+  const installed = getInstalled().filter(item => item !== id);
+  saveInstalled(installed);
+}
+
+function createPluginCard(plugin) {
+  const installed = getInstalled().includes(plugin.id);
+
+  const card = document.createElement("div");
+  card.className = "plugin-card";
+
+  const icon = document.createElement("div");
+  icon.className = "plugin-icon";
+  icon.textContent = plugin.icon;
+
+  const tag = document.createElement("span");
+  tag.className = "plugin-tag";
+  tag.textContent = plugin.tag;
+
+  const title = document.createElement("h3");
+  title.textContent = plugin.name;
+
+  const description = document.createElement("p");
+  description.textContent = plugin.description;
+
+  const meta = document.createElement("div");
+  meta.className = "plugin-meta";
+  meta.textContent = plugin.category.toUpperCase() + " PLUGIN";
+
+  const actions = document.createElement("div");
+  actions.className = "plugin-actions";
+
+  const install = document.createElement("button");
+  install.className = installed ? "remove-btn" : "install-btn";
+  install.textContent = installed ? "UNINSTALL" : "INSTALL";
+
+  install.addEventListener("click", () => {
+    if (installed) {
+      uninstallPlugin(plugin.id);
+    } else {
+      installPlugin(plugin.id);
+    }
+  });
+
+  const details = document.createElement("button");
+  details.className = "details-btn";
+  details.textContent = "DETAILS";
+
+  details.addEventListener("click", () => {
+    openModal(plugin.id);
+  });
+
+  actions.append(install, details);
+
+  if (installed) {
+    const label = document.createElement("div");
+    label.className = "installed-label";
+    label.textContent = "✓ INSTALLED";
+    card.append(icon, label, tag, title, description, meta, actions);
+  } else {
+    card.append(icon, tag, title, description, meta, actions);
+  }
+
+  return card;
+}
+
+function renderPlugins() {
+  const grid = document.getElementById("pluginGrid");
+  const installedGrid = document.getElementById("installedGrid");
+
+  const search = document.getElementById("searchInput")
+    .value.toLowerCase();
+
+  grid.replaceChildren();
+  installedGrid.replaceChildren();
+
+  const installed = getInstalled();
+
+  const filtered = plugins.filter(plugin => {
+    const matchesSearch =
+      plugin.name.toLowerCase().includes(search) ||
+      plugin.description.toLowerCase().includes(search);
+
+    const matchesFilter =
+      activeFilter === "all" ||
+      activeFilter === "installed" && installed.includes(plugin.id) ||
+      plugin.category === activeFilter;
+
+    return matchesSearch && matchesFilter;
+  });
+
+  filtered.forEach(plugin => {
+    grid.appendChild(createPluginCard(plugin));
+  });
+
+  if (filtered.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "NO PLUGINS FOUND.";
+    grid.appendChild(empty);
+  }
+
+  const installedPlugins = plugins.filter(plugin =>
+    installed.includes(plugin.id)
+  );
+
+  installedPlugins.forEach(plugin => {
+    installedGrid.appendChild(createPluginCard(plugin));
+  });
+
+  if (installedPlugins.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "YOU HAVEN'T INSTALLED ANY PLUGINS YET.";
+    installedGrid.appendChild(empty);
+  }
+
+  updateStats();
+}
+
+function openModal(id) {
+  selectedPlugin = plugins.find(plugin => plugin.id === id);
+
+  if (!selectedPlugin) return;
+
+  document.getElementById("modalTitle").textContent =
+    selectedPlugin.name;
+
+  document.getElementById("modalDescription").textContent =
+    selectedPlugin.details;
+
+  document.getElementById("modalCategory").textContent =
+    "CATEGORY: " + selectedPlugin.category.toUpperCase();
+
+  updateModalButton();
+
+  document.getElementById("pluginModal").style.display = "flex";
+}
+
+function updateModalButton() {
+  if (!selectedPlugin) return;
+
+  const button = document.getElementById("modalInstall");
+  const installed = getInstalled().includes(selectedPlugin.id);
+
+  button.textContent = installed ? "UNINSTALL" : "INSTALL";
+
+  button.onclick = () => {
+    if (installed) {
+      uninstallPlugin(selectedPlugin.id);
+    } else {
+      installPlugin(selectedPlugin.id);
+    }
+
+    updateModalButton();
+  };
+}
+
+function closeModal() {
+  document.getElementById("pluginModal").style.display = "none";
+}
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(item =>
+      item.classList.remove("active")
+    );
+
+    button.classList.add("active");
+
+    activeFilter = button.dataset.filter;
+
+    renderPlugins();
+  });
+});
+
+document.getElementById("searchInput").addEventListener(
+  "input",
+  renderPlugins
+);
+
+document.getElementById("pluginModal").addEventListener(
+  "click",
+  event => {
+    if (event.target.id === "pluginModal") {
+      closeModal();
+    }
+  }
+);
+
+renderPlugins();
 
 </script>
 
