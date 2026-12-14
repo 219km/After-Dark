@@ -17,8 +17,6 @@ import {
 const CLOUD_NAME = "lyewttef";
 const UPLOAD_PRESET = "afterdark_profiles";
 
-// PROFILE ELEMENTS
-
 const profileName = document.getElementById("profileName");
 const profileUsername = document.getElementById("profileUsername");
 const profileBio = document.getElementById("profileBio");
@@ -36,16 +34,41 @@ const bannerInput = document.getElementById("bannerInput");
 const saveButton = document.getElementById("saveProfile");
 const message = document.getElementById("profileMessage");
 
-// SETTINGS ELEMENTS
-
 const logoutButton = document.getElementById("logoutButton");
 const deleteAccountButton = document.getElementById("deleteAccountButton");
 const accountInfo = document.getElementById("accountInfo");
 
-// VARIABLES
+const profileCard = document.querySelector(".profile-card");
 
 let currentUser = null;
 let profileData = {};
+
+const defaultFX = {
+  backgroundColor: "#171020",
+  accentColor: "#ff315e",
+  frame: "normal",
+  bannerURL: "",
+  theme: "default"
+};
+
+// PUBLISH PUBLIC PROFILE
+
+async function publishProfile() {
+  if (!currentUser) return;
+
+  await setDoc(
+    doc(db, "publicUsers", currentUser.uid),
+    {
+      displayName: profileData.displayName || "Player",
+      username: profileData.username || "",
+      profilePicture: profileData.profilePicture || "",
+      bio: profileData.bio || "",
+      banner: profileData.banner || "",
+      profileFX: profileData.profileFX || defaultFX
+    },
+    { merge: true }
+  );
+}
 
 // LOGIN CHECK
 
@@ -68,11 +91,12 @@ onAuthStateChanged(auth, async (user) => {
 
     profileData = snapshot.data();
 
-    await setDoc(doc(db, "publicUsers", user.uid), {
-      displayName: profileData.displayName || "Player",
-      username: profileData.username || "",
-      profilePicture: profileData.profilePicture || ""
-    });
+    profileData.profileFX = {
+      ...defaultFX,
+      ...(profileData.profileFX || {})
+    };
+
+    await publishProfile();
 
     showProfile();
     showAccountInfo();
@@ -82,15 +106,66 @@ onAuthStateChanged(auth, async (user) => {
   }
 });
 
+// APPLY PROFILE FX
+
+function applyProfileFX() {
+  const fx = {
+    ...defaultFX,
+    ...(profileData.profileFX || {})
+  };
+
+  if (profileCard) {
+    profileCard.style.background = fx.backgroundColor;
+    profileCard.style.borderColor = fx.accentColor;
+    profileCard.style.setProperty("--profile-accent", fx.accentColor);
+
+    profileCard.style.boxShadow = "none";
+
+    if (fx.frame === "glow") {
+      profileCard.style.boxShadow =
+        `0 0 25px ${fx.accentColor}55`;
+    }
+
+    if (fx.frame === "neon") {
+      profileCard.style.boxShadow =
+        `0 0 12px ${fx.accentColor}, 0 0 30px ${fx.accentColor}66`;
+    }
+  }
+
+  if (profileImage) {
+    profileImage.style.borderColor = fx.accentColor;
+    profileImage.style.boxShadow =
+      `0 0 20px ${fx.accentColor}66`;
+
+    profileImage.style.outline =
+      fx.frame === "double"
+        ? `3px double ${fx.accentColor}`
+        : "none";
+  }
+
+  if (profileBanner) {
+    const banner = fx.bannerURL || profileData.banner || "";
+
+    profileBanner.style.backgroundImage = banner
+      ? `url("${banner}")`
+      : "linear-gradient(135deg, #571333, #241339)";
+
+    profileBanner.style.backgroundSize = "cover";
+    profileBanner.style.backgroundPosition = "center";
+  }
+}
+
 // SHOW PROFILE
 
 function showProfile() {
-  profileName.textContent = profileData.displayName || "Player";
+  profileName.textContent =
+    profileData.displayName || "Player";
 
   profileUsername.textContent =
     "@" + (profileData.username || "");
 
-  profileBio.textContent = profileData.bio || "";
+  profileBio.textContent =
+    profileData.bio || "";
 
   editName.value = profileData.displayName || "";
   editUsername.value = profileData.username || "";
@@ -100,10 +175,7 @@ function showProfile() {
     profileImage.src = profileData.profilePicture;
   }
 
-  if (profileData.banner) {
-    profileBanner.style.backgroundImage =
-      `url("${profileData.banner}")`;
-  }
+  applyProfileFX();
 }
 
 // SHOW ACCOUNT INFORMATION
@@ -134,14 +206,12 @@ saveButton.addEventListener("click", async () => {
   }
 
   if (!/^[a-z0-9_]{3,20}$/.test(username)) {
-    message.textContent =
-      "Username must be 3-20 characters.";
+    message.textContent = "Username must be 3-20 characters.";
     return;
   }
 
   if (bio.length > 250) {
-    message.textContent =
-      "Bio must be under 250 characters.";
+    message.textContent = "Bio must be under 250 characters.";
     return;
   }
 
@@ -159,18 +229,14 @@ saveButton.addEventListener("click", async () => {
       displayName
     });
 
-    await setDoc(doc(db, "publicUsers", currentUser.uid), {
-      displayName,
-      username,
-      profilePicture: profileData.profilePicture || ""
-    });
-
     profileData = {
       ...profileData,
       displayName,
       username,
       bio
     };
+
+    await publishProfile();
 
     showProfile();
     message.textContent = "Profile saved!";
@@ -227,15 +293,9 @@ async function uploadImage(file, field) {
       [field]: imageUrl
     });
 
-    if (field === "profilePicture") {
-      await setDoc(doc(db, "publicUsers", currentUser.uid), {
-        displayName: profileData.displayName || "Player",
-        username: profileData.username || "",
-        profilePicture: imageUrl
-      });
-    }
-
     profileData[field] = imageUrl;
+
+    await publishProfile();
 
     showProfile();
 
@@ -288,4 +348,4 @@ deleteAccountButton.addEventListener("click", () => {
   }
 });
 
-console.log("AFTER DARK PROFILE JS LOADED");
+console.log("AFTER DARK PROFILE FX SYSTEM LOADED");
