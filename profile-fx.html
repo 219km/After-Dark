@@ -358,7 +358,7 @@ input[type="color"] {
 
 </main>
 
-<script>
+<script type="module">
 const defaults = {
   displayName: "",
   username: "",
@@ -417,6 +417,84 @@ function updatePreview() {
   if (design.frame === "double") preview.classList.add("double");
 
   document.querySelectorAll(".frame-option").forEach(button => {
+
+import { auth, db } from "./firebase.js";
+
+import {
+  onAuthStateChanged,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+  doc,
+  getDoc,
+  updateDoc,
+  setDoc
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const defaults = {
+  backgroundColor: "#171020",
+  accentColor: "#ff315e",
+  bannerURL: "",
+  frame: "normal"
+};
+
+let design = { ...defaults };
+let currentUser = null;
+let profileData = {};
+
+const elements = {
+  displayName: document.getElementById("displayName"),
+  username: document.getElementById("username"),
+  bio: document.getElementById("bio"),
+  backgroundColor: document.getElementById("backgroundColor"),
+  accentColor: document.getElementById("accentColor"),
+  bannerURL: document.getElementById("bannerURL")
+};
+
+const status = document.getElementById("status");
+const saveButton = document.getElementById("saveButton");
+
+function updatePreview() {
+  const preview = document.getElementById("profilePreview");
+  const avatar = document.getElementById("previewAvatar");
+  const banner = document.getElementById("previewBanner");
+
+  design.displayName = elements.displayName.value;
+  design.username = elements.username.value;
+  design.bio = elements.bio.value;
+  design.backgroundColor = elements.backgroundColor.value;
+  design.accentColor = elements.accentColor.value;
+  design.bannerURL = elements.bannerURL.value.trim();
+
+  document.getElementById("previewName").textContent =
+    design.displayName || "AFTER DARK PLAYER";
+
+  document.getElementById("previewUsername").textContent =
+    design.username
+      ? "@" + design.username.replace(/^@/, "")
+      : "@username";
+
+  document.getElementById("previewBio").textContent =
+    design.bio || "Welcome to my profile.";
+
+  preview.style.background = design.backgroundColor;
+  preview.style.borderColor = design.accentColor;
+  preview.style.setProperty("--accent", design.accentColor);
+
+  avatar.style.borderColor = design.accentColor;
+
+  banner.style.background = design.bannerURL
+    ? `url("${design.bannerURL}") center / cover`
+    : `radial-gradient(circle at 80% 30%, ${design.accentColor}66, transparent 45%), linear-gradient(135deg, #24102e, #09050e)`;
+
+  preview.classList.remove("glow", "neon", "double");
+
+  if (design.frame === "glow") preview.classList.add("glow");
+  if (design.frame === "neon") preview.classList.add("neon");
+  if (design.frame === "double") preview.classList.add("double");
+
+  document.querySelectorAll(".frame-option").forEach(button => {
     button.classList.toggle(
       "active",
       button.dataset.frame === design.frame
@@ -424,26 +502,52 @@ function updatePreview() {
   });
 }
 
-function loadDesign() {
-  try {
-    const saved = JSON.parse(
-      localStorage.getItem("afterDarkProfileFX") || "null"
-    );
+function loadDesign(data) {
+  profileData = data;
 
-    if (saved && typeof saved === "object" && !Array.isArray(saved)) {
-      design = {...defaults, ...saved};
-    }
-  } catch {
-    design = {...defaults};
-  }
+  design = {
+    ...defaults,
+    ...(data.profileFX || {})
+  };
 
-  Object.keys(elements).forEach(key => {
-    elements[key].value = design[key] ?? defaults[key];
-  });
+  elements.displayName.value = data.displayName || "";
+  elements.username.value = data.username || "";
+  elements.bio.value = data.bio || "";
+
+  elements.backgroundColor.value = design.backgroundColor;
+  elements.accentColor.value = design.accentColor;
+  elements.bannerURL.value = design.bannerURL || "";
 
   updatePreview();
 }
 
+// CHECK LOGIN AND LOAD FIREBASE DATA
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    window.location.href = "account.html";
+    return;
+  }
+
+  currentUser = user;
+  status.textContent = "LOADING YOUR PROFILE...";
+
+  try {
+    const userRef = doc(db, "users", user.uid);
+    const snapshot = await getDoc(userRef);
+
+    if (!snapshot.exists()) {
+      status.textContent = "PROFILE NOT FOUND.";
+      return;
+    }
+
+    loadDesign(snapshot.data());
+    status.textContent = "YOUR PROFILE IS READY.";
+  } catch (error) {
+    status.textContent = error.message;
+  }
+});
+
+// LIVE PREVIEW
 Object.values(elements).forEach(element => {
   element.addEventListener("input", updatePreview);
 });
@@ -455,41 +559,109 @@ document.querySelectorAll(".frame-option").forEach(button => {
   });
 });
 
-document.getElementById("saveButton").addEventListener("click", () => {
+// SAVE TO FIREBASE
+saveButton.addEventListener("click", async () => {
+  if (!currentUser) {
+    status.textContent = "PLEASE LOG IN FIRST.";
+    return;
+  }
+
   updatePreview();
 
-  try {
-    localStorage.setItem(
-      "afterDarkProfileFX",
-      JSON.stringify(design)
-    );
+  const displayName = elements.displayName.value.trim();
+  const username = elements.username.value.trim()
+    .toLowerCase()
+    .replace(/^@/, "");
+  const bio = elements.bio.value.trim();
 
-    document.getElementById("status").textContent =
-      "DESIGN SAVED SUCCESSFULLY.";
-  } catch {
-    document.getElementById("status").textContent =
-      "COULD NOT SAVE YOUR DESIGN.";
+  if (!displayName || !username) {
+    status.textContent = "NAME AND USERNAME ARE REQUIRED.";
+    return;
   }
+
+  if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+    status.textContent = "USERNAME MUST BE 3 TO 20 CHARACTERS.";
+    return;
+  }
+
+  if (bio.length > 250) {
+    status.textContent = "BIO MUST BE UNDER 250 CHARACTERS.";
+    return;
+  }
+
+  if (
+    design.bannerURL &&
+    !design.bannerURL.startsWith("https://")
+  ) {
+    status.textContent = "BANNER URL MUST USE HTTPS.";
+    return;
+  }
+
+  saveButton.disabled = true;
+  status.textContent = "SAVING TO FIREBASE...";
+
+  try {
+    const userRef = doc(db, "users", currentUser.uid);
+    const publicRef = doc(db, "publicUsers", currentUser.uid);
+
+    const profileFX = {
+      backgroundColor: design.backgroundColor,
+      accentColor: design.accentColor,
+      bannerURL: design.bannerURL,
+      frame: design.frame
+    };
+
+    await updateDoc(userRef, {
+      displayName,
+      username,
+      bio,
+      profileFX
+    });
+
+    if (currentUser.displayName !== displayName) {
+      await updateProfile(currentUser, { displayName });
+    }
+
+    await setDoc(publicRef, {
+      displayName,
+      username,
+      bio,
+      profilePicture: profileData.profilePicture || "",
+      banner: profileData.banner || "",
+      profileFX
+    }, { merge: true });
+
+    profileData = {
+      ...profileData,
+      displayName,
+      username,
+      bio,
+      profileFX
+    };
+
+    status.textContent = "DESIGN SAVED TO YOUR ACCOUNT!";
+  } catch (error) {
+    status.textContent = "SAVE FAILED: " + error.message;
+  }
+
+  saveButton.disabled = false;
 });
 
+// RESET DESIGN
 document.getElementById("resetButton").addEventListener("click", () => {
   if (!confirm("Reset your profile design?")) return;
 
-  design = {...defaults};
+  design = { ...defaults };
 
-  Object.keys(elements).forEach(key => {
-    elements[key].value = defaults[key];
-  });
-
-  localStorage.removeItem("afterDarkProfileFX");
+  elements.backgroundColor.value = defaults.backgroundColor;
+  elements.accentColor.value = defaults.accentColor;
+  elements.bannerURL.value = "";
 
   updatePreview();
 
-  document.getElementById("status").textContent =
-    "DESIGN RESET.";
+  status.textContent = "DEFAULT DESIGN LOADED. PRESS SAVE TO KEEP IT.";
 });
 
-loadDesign();
 </script>
 
 </body>
