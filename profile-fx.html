@@ -4,121 +4,243 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AFTER DARK | PROFILE FX</title>
+<title>PROFILE FX | AFTER DARK</title>
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#09050e">
 
 <style>
+:root {
+  --red: #ff315e;
+  --purple: #d6a0ff;
+  --panel: #100914;
+  --border: #392039;
+}
+
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
   background: #09050e;
   color: white;
   font-family: Arial, sans-serif;
-  padding: 22px;
+  margin: 0;
 }
 
-header {
-  margin-bottom: 28px;
+nav {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  padding: 16px;
+  overflow-x: auto;
+  white-space: nowrap;
 }
 
-header h1 {
-  color: #ff315e;
+nav a {
+  color: var(--purple);
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.studio {
+  max-width: 1150px;
+  margin: auto;
+  padding: 25px 18px 60px;
+}
+
+.heading {
+  margin: 35px 0;
+}
+
+.heading span {
+  color: var(--red);
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+.heading h1 {
+  font-size: 38px;
   letter-spacing: 3px;
 }
 
-header p {
-  color: #a99aaf;
-  margin-top: 8px;
+.heading p {
+  color: #999;
 }
 
-h2 {
-  color: #d6a0ff;
-  margin: 25px 0 14px;
+.studio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 23px;
+}
+
+.panel h2 {
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: var(--purple);
+  margin-bottom: 22px;
 }
 
 .preview {
-  background: linear-gradient(135deg, #25102f, #100914);
-  border: 2px solid #d6a0ff;
-  border-radius: 16px;
-  padding: 25px;
-  text-align: center;
-  transition: 0.3s;
+  border: 2px solid var(--red);
+  border-radius: 15px;
+  overflow: hidden;
+  background: #171020;
+  transition: .3s;
+}
+
+.banner {
+  height: 145px;
+  background:
+    radial-gradient(circle at 80% 30%, #ff315e55, transparent 45%),
+    linear-gradient(135deg, #24102e, #09050e);
+  background-size: cover;
+  background-position: center;
+}
+
+.preview-content {
+  padding: 20px;
+  position: relative;
 }
 
 .avatar {
   width: 85px;
   height: 85px;
+  border: 4px solid var(--red);
   border-radius: 50%;
-  background: #392744;
-  border: 3px solid #ff315e;
-  margin: 0 auto 15px;
+  background: #25182c;
+  margin-top: -60px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  position: relative;
+  z-index: 1;
 }
 
 .preview h3 {
-  font-size: 21px;
+  margin-bottom: 5px;
 }
 
 .preview p {
-  color: #c4b5ca;
-  margin-top: 8px;
+  color: #aaa;
+  font-size: 13px;
 }
 
-.section {
-  background: #140d1c;
-  border: 1px solid #35213f;
-  border-radius: 13px;
-  padding: 18px;
-  margin-top: 16px;
+.field {
+  margin-bottom: 22px;
 }
 
-.choices {
-  display: flex;
-  flex-wrap: wrap;
+.field label {
+  display: block;
+  color: #c9b8d5;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+input, select {
+  width: 100%;
+  background: #09050e;
+  border: 1px solid var(--border);
+  color: white;
+  border-radius: 7px;
+  padding: 12px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--red);
+}
+
+input[type="color"] {
+  height: 48px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.frame-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
 }
 
-.choice {
-  background: #24172e;
+.frame-option {
+  background: #09050e;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 5px;
+  text-align: center;
+  color: #ccc;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.frame-option.active {
+  border-color: var(--red);
   color: white;
-  border: 1px solid #594267;
-  border-radius: 9px;
-  padding: 12px;
+  background: #351326;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.actions button {
+  flex: 1;
+  padding: 14px;
+  border-radius: 7px;
   cursor: pointer;
+  font-weight: bold;
 }
 
-.choice.active {
-  border: 2px solid #ff315e;
-  background: #39213e;
-}
-
-.color {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 2px solid white;
-  cursor: pointer;
-}
-
-button.save {
-  width: 100%;
-  background: #ff315e;
+.save {
+  background: var(--red);
   color: white;
   border: none;
-  border-radius: 10px;
-  padding: 15px;
-  margin-top: 25px;
-  font-weight: bold;
-  cursor: pointer;
 }
 
-.back {
-  display: block;
-  margin-top: 25px;
-  color: #d6a0ff;
-  text-decoration: none;
+.reset {
+  background: transparent;
+  color: white;
+  border: 1px solid var(--border);
+}
+
+.status {
+  margin-top: 15px;
+  color: #a9e6b4;
+  font-size: 12px;
+}
+
+.glow {
+  box-shadow: 0 0 20px var(--accent);
+}
+
+.double {
+  outline: 3px double var(--accent);
+  outline-offset: 3px;
+}
+
+.neon {
+  box-shadow: 0 0 12px var(--accent),
+              0 0 28px var(--accent);
+}
+
+@media(max-width:750px) {
+  .studio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .heading h1 {
+    font-size: 29px;
+  }
 }
 </style>
 </head>
@@ -126,124 +248,248 @@ button.save {
 <body>
 
 <header>
-  <h1>PROFILE FX</h1>
-  <p>Make your profile yours.</p>
+  <h1>AFTER DARK</h1>
+  <p>WELCOME TO THE UNKNOWN.</p>
 </header>
 
-<h2>Live Preview</h2>
+<nav>
+  <a href="index.html">HOME</a>
+  <a href="discover.html">DISCOVER</a>
+  <a href="arcade.html">ARCADE</a>
+  <a href="plugins.html">PLUGINS</a>
+  <a href="profile.html">PROFILE</a>
+</nav>
 
-<div class="preview" id="preview">
-  <div class="avatar"></div>
-  <h3>AFTER DARK PLAYER</h3>
-  <p>Customize your profile appearance.</p>
-</div>
+<main class="studio">
 
-<div class="section">
-  <h2>Profile Themes</h2>
-  <div class="choices" id="themes">
-    <button class="choice active" data-theme="purple">Midnight</button>
-    <button class="choice" data-theme="red">Blood Moon</button>
-    <button class="choice" data-theme="black">Shadow</button>
+  <section class="heading">
+    <span>AFTER DARK EXTENSIONS</span>
+    <h1>PROFILE FX STUDIO</h1>
+    <p>CREATE A PROFILE THAT REPRESENTS YOU.</p>
+  </section>
+
+  <div class="studio-grid">
+
+    <section class="panel">
+      <h2>LIVE PREVIEW</h2>
+
+      <div class="preview" id="profilePreview">
+        <div class="banner" id="previewBanner"></div>
+
+        <div class="preview-content">
+          <div class="avatar" id="previewAvatar">AD</div>
+
+          <h3 id="previewName">AFTER DARK PLAYER</h3>
+          <p id="previewUsername">@username</p>
+          <p id="previewBio">Welcome to my profile.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>CUSTOMIZATION</h2>
+
+      <div class="field">
+        <label>DISPLAY NAME</label>
+        <input id="displayName" maxlength="30"
+          placeholder="Your display name">
+      </div>
+
+      <div class="field">
+        <label>USERNAME</label>
+        <input id="username" maxlength="25"
+          placeholder="Your username">
+      </div>
+
+      <div class="field">
+        <label>BIO</label>
+        <input id="bio" maxlength="120"
+          placeholder="Write something about yourself">
+      </div>
+
+      <div class="field">
+        <label>PROFILE BACKGROUND</label>
+        <input type="color" id="backgroundColor" value="#171020">
+      </div>
+
+      <div class="field">
+        <label>ACCENT COLOR</label>
+        <input type="color" id="accentColor" value="#ff315e">
+      </div>
+
+      <div class="field">
+        <label>BANNER IMAGE URL</label>
+        <input id="bannerURL" type="url"
+          placeholder="https://example.com/banner.jpg">
+      </div>
+
+      <div class="field">
+        <label>PROFILE FRAME</label>
+
+        <div class="frame-options">
+          <button class="frame-option active" data-frame="normal">
+            NORMAL
+          </button>
+
+          <button class="frame-option" data-frame="glow">
+            GLOW
+          </button>
+
+          <button class="frame-option" data-frame="neon">
+            NEON
+          </button>
+
+          <button class="frame-option" data-frame="double">
+            DOUBLE
+          </button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="save" id="saveButton">SAVE DESIGN</button>
+        <button class="reset" id="resetButton">RESET</button>
+      </div>
+
+      <p class="status" id="status"></p>
+
+    </section>
+
   </div>
-</div>
 
-<div class="section">
-  <h2>Profile Borders</h2>
-  <div class="choices" id="borders">
-    <button class="choice active" data-border="purple">Purple Glow</button>
-    <button class="choice" data-border="red">Red Glow</button>
-    <button class="choice" data-border="white">Silver</button>
-  </div>
-</div>
-
-<div class="section">
-  <h2>Profile Background</h2>
-  <div class="choices" id="backgrounds">
-    <button class="choice active" data-bg="midnight">Midnight</button>
-    <button class="choice" data-bg="darkred">Dark Red</button>
-    <button class="choice" data-bg="night">Nightfall</button>
-  </div>
-</div>
-
-<button class="save" onclick="saveProfile()">SAVE CUSTOMIZATION</button>
-
-<a class="back" href="profile.html">← Back to Profile</a>
+</main>
 
 <script>
-const settings = {
-  theme: "purple",
-  border: "purple",
-  background: "midnight"
+const defaults = {
+  displayName: "",
+  username: "",
+  bio: "",
+  backgroundColor: "#171020",
+  accentColor: "#ff315e",
+  bannerURL: "",
+  frame: "normal"
 };
 
-const colors = {
-  purple: "#d6a0ff",
-  red: "#ff315e",
-  black: "#55515d",
-  white: "#eeeeee"
+let design = {...defaults};
+
+const elements = {
+  displayName: document.getElementById("displayName"),
+  username: document.getElementById("username"),
+  bio: document.getElementById("bio"),
+  backgroundColor: document.getElementById("backgroundColor"),
+  accentColor: document.getElementById("accentColor"),
+  bannerURL: document.getElementById("bannerURL")
 };
 
-const backgrounds = {
-  midnight: "linear-gradient(135deg, #25102f, #100914)",
-  darkred: "linear-gradient(135deg, #490d20, #100509)",
-  night: "linear-gradient(135deg, #101827, #080b12)"
-};
+function updatePreview() {
+  const preview = document.getElementById("profilePreview");
+  const avatar = document.getElementById("previewAvatar");
+  const banner = document.getElementById("previewBanner");
 
-function selectOption(group, setting) {
-  document.querySelectorAll("#" + group + " .choice").forEach(button => {
-    button.addEventListener("click", () => {
-      settings[setting] = button.dataset[setting === "background" ? "bg" : setting];
+  design.displayName = elements.displayName.value;
+  design.username = elements.username.value;
+  design.bio = elements.bio.value;
+  design.backgroundColor = elements.backgroundColor.value;
+  design.accentColor = elements.accentColor.value;
+  design.bannerURL = elements.bannerURL.value;
 
-      document.querySelectorAll("#" + group + " .choice").forEach(item => {
-        item.classList.remove("active");
-      });
+  document.getElementById("previewName").textContent =
+    design.displayName || "AFTER DARK PLAYER";
 
-      button.classList.add("active");
-      updatePreview();
-    });
+  document.getElementById("previewUsername").textContent =
+    design.username ? "@" + design.username.replace(/^@/, "") : "@username";
+
+  document.getElementById("previewBio").textContent =
+    design.bio || "Welcome to my profile.";
+
+  preview.style.background = design.backgroundColor;
+  preview.style.borderColor = design.accentColor;
+  preview.style.setProperty("--accent", design.accentColor);
+
+  avatar.style.borderColor = design.accentColor;
+  banner.style.background = design.bannerURL
+    ? `url("${design.bannerURL}") center / cover`
+    : `radial-gradient(circle at 80% 30%, ${design.accentColor}66, transparent 45%), linear-gradient(135deg, #24102e, #09050e)`;
+
+  preview.classList.remove("glow", "neon", "double");
+
+  if (design.frame === "glow") preview.classList.add("glow");
+  if (design.frame === "neon") preview.classList.add("neon");
+  if (design.frame === "double") preview.classList.add("double");
+
+  document.querySelectorAll(".frame-option").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.frame === design.frame
+    );
   });
 }
 
-function updatePreview() {
-  const preview = document.getElementById("preview");
-  preview.style.background = backgrounds[settings.background];
-  preview.style.borderColor = colors[settings.border];
-  preview.querySelector(".avatar").style.borderColor = colors[settings.theme];
-  preview.style.boxShadow = "0 0 18px " + colors[settings.border] + "55";
-}
+function loadDesign() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem("afterDarkProfileFX") || "null"
+    );
 
-function saveProfile() {
-  localStorage.setItem("afterDarkProfileFX", JSON.stringify(settings));
-  alert("PROFILE FX customization saved!");
-}
-
-function loadProfile() {
-  const saved = JSON.parse(localStorage.getItem("afterDarkProfileFX") || "null");
-
-  if (saved) {
-    Object.assign(settings, saved);
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+      design = {...defaults, ...saved};
+    }
+  } catch {
+    design = {...defaults};
   }
 
-  document.querySelectorAll(".choice").forEach(button => {
-    const key = button.dataset.theme ? "theme" :
-                button.dataset.border ? "border" : "background";
-    const value = button.dataset[key === "background" ? "bg" : key];
-
-    if (settings[key] === value) {
-      button.classList.add("active");
-    } else {
-      button.classList.remove("active");
-    }
+  Object.keys(elements).forEach(key => {
+    elements[key].value = design[key] ?? defaults[key];
   });
 
   updatePreview();
 }
 
-selectOption("themes", "theme");
-selectOption("borders", "border");
-selectOption("backgrounds", "background");
+Object.values(elements).forEach(element => {
+  element.addEventListener("input", updatePreview);
+});
 
-loadProfile();
+document.querySelectorAll(".frame-option").forEach(button => {
+  button.addEventListener("click", () => {
+    design.frame = button.dataset.frame;
+    updatePreview();
+  });
+});
+
+document.getElementById("saveButton").addEventListener("click", () => {
+  updatePreview();
+
+  try {
+    localStorage.setItem(
+      "afterDarkProfileFX",
+      JSON.stringify(design)
+    );
+
+    document.getElementById("status").textContent =
+      "DESIGN SAVED SUCCESSFULLY.";
+  } catch {
+    document.getElementById("status").textContent =
+      "COULD NOT SAVE YOUR DESIGN.";
+  }
+});
+
+document.getElementById("resetButton").addEventListener("click", () => {
+  if (!confirm("Reset your profile design?")) return;
+
+  design = {...defaults};
+
+  Object.keys(elements).forEach(key => {
+    elements[key].value = defaults[key];
+  });
+
+  localStorage.removeItem("afterDarkProfileFX");
+
+  updatePreview();
+
+  document.getElementById("status").textContent =
+    "DESIGN RESET.";
+});
+
+loadDesign();
 </script>
 
 </body>
