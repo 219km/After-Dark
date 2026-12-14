@@ -639,8 +639,7 @@ saveButton.addEventListener("click", async () => {
       profileFX
     };
 
-    status.textContent = "DESIGN SAVED TO YOUR ACCOUNT!";
-  } catch (error) {
+    status.textContent = "DESIGN SAVED TO YOUR ACCOUNT! UID: " + currentUser.uid;
     status.textContent = "SAVE FAILED: " + error.message;
   }
 
