@@ -597,54 +597,62 @@ saveButton.addEventListener("click", async () => {
     return;
   }
 
-  saveButton.disabled = true;
-  status.textContent = "SAVING TO FIREBASE...";
+  
+saveButton.disabled = true;
+status.textContent = "SAVING TO FIREBASE...";
 
-  try {
-    const userRef = doc(db, "users", currentUser.uid);
-    const publicRef = doc(db, "publicUsers", currentUser.uid);
+try {
+  const userRef = doc(db, "users", currentUser.uid);
+  const publicRef = doc(db, "publicUsers", currentUser.uid);
 
-    const profileFX = {
-      backgroundColor: design.backgroundColor,
-      accentColor: design.accentColor,
-      bannerURL: design.bannerURL,
-      frame: design.frame
-    };
+  const profileFX = {
+    backgroundColor: design.backgroundColor,
+    accentColor: design.accentColor,
+    bannerURL: design.bannerURL,
+    frame: design.frame
+  };
 
-    await updateDoc(userRef, {
-      displayName,
-      username,
-      bio,
-      profileFX
-    });
+  await updateDoc(userRef, {
+    displayName,
+    username,
+    bio,
+    profileFX
+  });
 
-    if (currentUser.displayName !== displayName) {
-      await updateProfile(currentUser, { displayName });
-    }
-
-    await setDoc(publicRef, {
-      displayName,
-      username,
-      bio,
-      profilePicture: profileData.profilePicture || "",
-      banner: profileData.banner || "",
-      profileFX
-    }, { merge: true });
-
-    profileData = {
-      ...profileData,
-      displayName,
-      username,
-      bio,
-      profileFX
-    };
-
-    status.textContent = "DESIGN SAVED TO YOUR ACCOUNT! UID: " + currentUser.uid;
-    status.textContent = "SAVE FAILED: " + error.message;
+  if (currentUser.displayName !== displayName) {
+    await updateProfile(currentUser, { displayName });
   }
 
+  await setDoc(publicRef, {
+    displayName,
+    username,
+    bio,
+    profilePicture: profileData.profilePicture || "",
+    banner: profileData.banner || "",
+    profileFX
+  }, { merge: true });
+
+  profileData = {
+    ...profileData,
+    displayName,
+    username,
+    bio,
+    profileFX
+  };
+
+  status.textContent = "DESIGN SAVED SUCCESSFULLY!";
+
+} catch (error) {
+  console.error("PROFILE FX SAVE ERROR:", error);
+
+  status.textContent =
+    "SAVE FAILED: " + error.code + " | " + error.message;
+
+} finally {
   saveButton.disabled = false;
+}
 });
+
 
 // RESET DESIGN
 document.getElementById("resetButton").addEventListener("click", () => {
