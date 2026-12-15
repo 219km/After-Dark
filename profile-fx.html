@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PROFILE FX | AFTER DARK</title>
-<link rel="stylesheet" href="style.css">
 <meta name="theme-color" content="#09050e">
+<link rel="stylesheet" href="style.css">
 
 <style>
 :root {
@@ -21,17 +21,32 @@
 }
 
 body {
+  margin: 0;
   background: #09050e;
   color: white;
   font-family: Arial, sans-serif;
-  margin: 0;
+}
+
+header {
+  text-align: center;
+  padding: 22px;
+}
+
+header h1 {
+  letter-spacing: 5px;
+}
+
+header p {
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 3px;
 }
 
 nav {
   display: flex;
-  gap: 20px;
   justify-content: center;
-  padding: 16px;
+  gap: 20px;
+  padding: 15px;
   overflow-x: auto;
   white-space: nowrap;
 }
@@ -42,6 +57,10 @@ nav a {
   font-size: 12px;
 }
 
+nav a:hover {
+  color: var(--red);
+}
+
 .studio {
   max-width: 1150px;
   margin: auto;
@@ -49,7 +68,7 @@ nav a {
 }
 
 .heading {
-  margin: 35px 0;
+  margin: 30px 0;
 }
 
 .heading span {
@@ -61,6 +80,7 @@ nav a {
 .heading h1 {
   font-size: 38px;
   letter-spacing: 3px;
+  margin-bottom: 8px;
 }
 
 .heading p {
@@ -78,27 +98,43 @@ nav a {
   border: 1px solid var(--border);
   border-radius: 15px;
   padding: 23px;
+  min-width: 0;
 }
 
 .panel h2 {
   font-size: 16px;
   letter-spacing: 2px;
   color: var(--purple);
-  margin-bottom: 22px;
+  margin: 0 0 22px;
 }
 
 .preview {
-  border: 2px solid var(--red);
+  --accent: #ff315e;
+  background: #171020;
+  border: 2px solid var(--accent);
   border-radius: 15px;
   overflow: hidden;
-  background: #171020;
-  transition: .3s;
+  transition: .25s;
+}
+
+.preview.glow {
+  box-shadow: 0 0 25px var(--accent);
+}
+
+.preview.neon {
+  box-shadow: 0 0 12px var(--accent),
+              0 0 30px var(--accent);
+}
+
+.preview.double {
+  outline: 3px double var(--accent);
+  outline-offset: 4px;
 }
 
 .banner {
-  height: 145px;
+  height: 155px;
   background:
-    radial-gradient(circle at 80% 30%, #ff315e55, transparent 45%),
+    radial-gradient(circle at 80% 30%, #ff315e66, transparent 45%),
     linear-gradient(135deg, #24102e, #09050e);
   background-size: cover;
   background-position: center;
@@ -106,55 +142,56 @@ nav a {
 
 .preview-content {
   padding: 20px;
-  position: relative;
+  min-height: 180px;
 }
 
 .avatar {
   width: 85px;
   height: 85px;
-  border: 4px solid var(--red);
+  border: 4px solid var(--accent);
   border-radius: 50%;
   background: #25182c;
   margin-top: -60px;
   display: grid;
   place-items: center;
-  font-size: 28px;
+  font-size: 27px;
+  font-weight: bold;
   position: relative;
-  z-index: 1;
 }
 
 .preview h3 {
-  margin-bottom: 5px;
+  margin: 15px 0 5px;
 }
 
 .preview p {
   color: #aaa;
   font-size: 13px;
+  overflow-wrap: anywhere;
 }
 
 .field {
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .field label {
   display: block;
   color: #c9b8d5;
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 1px;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
 
-input, select {
+input {
   width: 100%;
   background: #09050e;
   border: 1px solid var(--border);
   color: white;
   border-radius: 7px;
-  padding: 12px;
+  padding: 13px;
   outline: none;
 }
 
-input:focus, select:focus {
+input:focus {
   border-color: var(--red);
 }
 
@@ -166,7 +203,7 @@ input[type="color"] {
 
 .frame-options {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
 }
 
@@ -174,17 +211,22 @@ input[type="color"] {
   background: #09050e;
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 14px 5px;
-  text-align: center;
+  padding: 15px 5px;
   color: #ccc;
   cursor: pointer;
   font-size: 11px;
+  transition: .2s;
+}
+
+.frame-option:hover {
+  border-color: var(--purple);
 }
 
 .frame-option.active {
   border-color: var(--red);
   color: white;
   background: #351326;
+  box-shadow: 0 0 12px #ff315e44;
 }
 
 .actions {
@@ -199,6 +241,7 @@ input[type="color"] {
   border-radius: 7px;
   cursor: pointer;
   font-weight: bold;
+  transition: .2s;
 }
 
 .save {
@@ -207,30 +250,46 @@ input[type="color"] {
   border: none;
 }
 
+.save:hover {
+  background: #e51f4b;
+}
+
 .reset {
   background: transparent;
   color: white;
   border: 1px solid var(--border);
 }
 
+.reset:hover {
+  border-color: var(--red);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
 .status {
-  margin-top: 15px;
+  margin-top: 18px;
   color: #a9e6b4;
   font-size: 12px;
+  min-height: 18px;
+  overflow-wrap: anywhere;
 }
 
-.glow {
-  box-shadow: 0 0 20px var(--accent);
+.status.error {
+  color: #ff718d;
 }
 
-.double {
-  outline: 3px double var(--accent);
-  outline-offset: 3px;
+.status.loading {
+  color: var(--purple);
 }
 
-.neon {
-  box-shadow: 0 0 12px var(--accent),
-              0 0 28px var(--accent);
+.info {
+  color: #888;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 18px;
 }
 
 @media(max-width:750px) {
@@ -239,7 +298,7 @@ input[type="color"] {
   }
 
   .heading h1 {
-    font-size: 29px;
+    font-size: 28px;
   }
 }
 </style>
@@ -274,19 +333,30 @@ input[type="color"] {
       <h2>LIVE PREVIEW</h2>
 
       <div class="preview" id="profilePreview">
+
         <div class="banner" id="previewBanner"></div>
 
         <div class="preview-content">
+
           <div class="avatar" id="previewAvatar">AD</div>
 
           <h3 id="previewName">AFTER DARK PLAYER</h3>
+
           <p id="previewUsername">@username</p>
+
           <p id="previewBio">Welcome to my profile.</p>
+
         </div>
       </div>
+
+      <p class="info">
+        Your preview updates while you customize your profile.
+        Save your design to apply it to your account.
+      </p>
     </section>
 
     <section class="panel">
+
       <h2>CUSTOMIZATION</h2>
 
       <div class="field">
@@ -297,24 +367,26 @@ input[type="color"] {
 
       <div class="field">
         <label>USERNAME</label>
-        <input id="username" maxlength="25"
+        <input id="username" maxlength="20"
           placeholder="Your username">
       </div>
 
       <div class="field">
         <label>BIO</label>
-        <input id="bio" maxlength="120"
+        <input id="bio" maxlength="250"
           placeholder="Write something about yourself">
       </div>
 
       <div class="field">
         <label>PROFILE BACKGROUND</label>
-        <input type="color" id="backgroundColor" value="#171020">
+        <input type="color" id="backgroundColor"
+          value="#171020">
       </div>
 
       <div class="field">
         <label>ACCENT COLOR</label>
-        <input type="color" id="accentColor" value="#ff315e">
+        <input type="color" id="accentColor"
+          value="#ff315e">
       </div>
 
       <div class="field">
@@ -327,96 +399,46 @@ input[type="color"] {
         <label>PROFILE FRAME</label>
 
         <div class="frame-options">
-          <button class="frame-option active" data-frame="normal">
-            NORMAL
-          </button>
 
-          <button class="frame-option" data-frame="glow">
-            GLOW
-          </button>
+          <button type="button"
+            class="frame-option active"
+            data-frame="normal">NORMAL</button>
 
-          <button class="frame-option" data-frame="neon">
-            NEON
-          </button>
+          <button type="button"
+            class="frame-option"
+            data-frame="glow">GLOW</button>
 
-          <button class="frame-option" data-frame="double">
-            DOUBLE
-          </button>
+          <button type="button"
+            class="frame-option"
+            data-frame="neon">NEON</button>
+
+          <button type="button"
+            class="frame-option"
+            data-frame="double">DOUBLE</button>
+
         </div>
       </div>
 
       <div class="actions">
-        <button class="save" id="saveButton">SAVE DESIGN</button>
-        <button class="reset" id="resetButton">RESET</button>
+
+        <button type="button" class="save"
+          id="saveButton">SAVE DESIGN</button>
+
+        <button type="button" class="reset"
+          id="resetButton">RESET</button>
+
       </div>
 
-      <p class="status" id="status"></p>
+      <p class="status" id="status">
+        CONNECTING TO AFTER DARK...
+      </p>
 
     </section>
 
   </div>
-
 </main>
 
 <script type="module">
-const defaults = {
-  displayName: "",
-  username: "",
-  bio: "",
-  backgroundColor: "#171020",
-  accentColor: "#ff315e",
-  bannerURL: "",
-  frame: "normal"
-};
-
-let design = {...defaults};
-
-const elements = {
-  displayName: document.getElementById("displayName"),
-  username: document.getElementById("username"),
-  bio: document.getElementById("bio"),
-  backgroundColor: document.getElementById("backgroundColor"),
-  accentColor: document.getElementById("accentColor"),
-  bannerURL: document.getElementById("bannerURL")
-};
-
-function updatePreview() {
-  const preview = document.getElementById("profilePreview");
-  const avatar = document.getElementById("previewAvatar");
-  const banner = document.getElementById("previewBanner");
-
-  design.displayName = elements.displayName.value;
-  design.username = elements.username.value;
-  design.bio = elements.bio.value;
-  design.backgroundColor = elements.backgroundColor.value;
-  design.accentColor = elements.accentColor.value;
-  design.bannerURL = elements.bannerURL.value;
-
-  document.getElementById("previewName").textContent =
-    design.displayName || "AFTER DARK PLAYER";
-
-  document.getElementById("previewUsername").textContent =
-    design.username ? "@" + design.username.replace(/^@/, "") : "@username";
-
-  document.getElementById("previewBio").textContent =
-    design.bio || "Welcome to my profile.";
-
-  preview.style.background = design.backgroundColor;
-  preview.style.borderColor = design.accentColor;
-  preview.style.setProperty("--accent", design.accentColor);
-
-  avatar.style.borderColor = design.accentColor;
-  banner.style.background = design.bannerURL
-    ? `url("${design.bannerURL}") center / cover`
-    : `radial-gradient(circle at 80% 30%, ${design.accentColor}66, transparent 45%), linear-gradient(135deg, #24102e, #09050e)`;
-
-  preview.classList.remove("glow", "neon", "double");
-
-  if (design.frame === "glow") preview.classList.add("glow");
-  if (design.frame === "neon") preview.classList.add("neon");
-  if (design.frame === "double") preview.classList.add("double");
-
-  document.querySelectorAll(".frame-option").forEach(button => {
 
 import { auth, db } from "./firebase.js";
 
@@ -432,9 +454,6 @@ import {
   setDoc
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
-console.log("PROFILE FX SCRIPT STARTED");
-alert("PROFILE FX SCRIPT IS RUNNING");
-    
 const defaults = {
   backgroundColor: "#171020",
   accentColor: "#ff315e",
@@ -442,9 +461,9 @@ const defaults = {
   frame: "normal"
 };
 
-let design = { ...defaults };
 let currentUser = null;
 let profileData = {};
+let design = { ...defaults };
 
 const elements = {
   displayName: document.getElementById("displayName"),
@@ -455,13 +474,19 @@ const elements = {
   bannerURL: document.getElementById("bannerURL")
 };
 
+const preview = document.getElementById("profilePreview");
+const previewBanner = document.getElementById("previewBanner");
+const previewAvatar = document.getElementById("previewAvatar");
 const status = document.getElementById("status");
 const saveButton = document.getElementById("saveButton");
+const resetButton = document.getElementById("resetButton");
+
+function setStatus(message, type = "") {
+  status.textContent = message;
+  status.className = "status " + type;
+}
 
 function updatePreview() {
-  const preview = document.getElementById("profilePreview");
-  const avatar = document.getElementById("previewAvatar");
-  const banner = document.getElementById("previewBanner");
 
   design.displayName = elements.displayName.value;
   design.username = elements.username.value;
@@ -481,21 +506,39 @@ function updatePreview() {
   document.getElementById("previewBio").textContent =
     design.bio || "Welcome to my profile.";
 
-  preview.style.background = design.backgroundColor;
+  previewAvatar.textContent =
+    (design.displayName || "AD").slice(0, 2).toUpperCase();
+
+  preview.style.backgroundColor = design.backgroundColor;
   preview.style.borderColor = design.accentColor;
   preview.style.setProperty("--accent", design.accentColor);
 
-  avatar.style.borderColor = design.accentColor;
+  previewAvatar.style.borderColor = design.accentColor;
 
-  banner.style.background = design.bannerURL
-    ? `url("${design.bannerURL}") center / cover`
-    : `radial-gradient(circle at 80% 30%, ${design.accentColor}66, transparent 45%), linear-gradient(135deg, #24102e, #09050e)`;
+  if (
+    design.bannerURL &&
+    design.bannerURL.startsWith("https://")
+  ) {
+    previewBanner.style.background =
+      `url("${design.bannerURL}") center / cover`;
+  } else {
+    previewBanner.style.background =
+      `radial-gradient(circle at 80% 30%, ${design.accentColor}66, transparent 45%), linear-gradient(135deg, #24102e, #09050e)`;
+  }
 
   preview.classList.remove("glow", "neon", "double");
 
-  if (design.frame === "glow") preview.classList.add("glow");
-  if (design.frame === "neon") preview.classList.add("neon");
-  if (design.frame === "double") preview.classList.add("double");
+  if (design.frame === "glow") {
+    preview.classList.add("glow");
+  }
+
+  if (design.frame === "neon") {
+    preview.classList.add("neon");
+  }
+
+  if (design.frame === "double") {
+    preview.classList.add("double");
+  }
 
   document.querySelectorAll(".frame-option").forEach(button => {
     button.classList.toggle(
@@ -505,7 +548,10 @@ function updatePreview() {
   });
 }
 
-function loadDesign(data) {
+// LOAD PROFILE
+
+function loadProfile(data) {
+
   profileData = data;
 
   design = {
@@ -524,71 +570,96 @@ function loadDesign(data) {
   updatePreview();
 }
 
-// CHECK LOGIN AND LOAD FIREBASE DATA
+// CHECK LOGIN
+
 onAuthStateChanged(auth, async user => {
+
   if (!user) {
     window.location.href = "account.html";
     return;
   }
 
   currentUser = user;
-  status.textContent = "LOADING YOUR PROFILE...";
+
+  setStatus("LOADING YOUR PROFILE...", "loading");
 
   try {
+
     const userRef = doc(db, "users", user.uid);
     const snapshot = await getDoc(userRef);
 
     if (!snapshot.exists()) {
-      status.textContent = "PROFILE NOT FOUND.";
+      setStatus("YOUR PROFILE DOCUMENT WAS NOT FOUND.", "error");
       return;
     }
 
-    loadDesign(snapshot.data());
-    status.textContent = "YOUR PROFILE IS READY.";
+    loadProfile(snapshot.data());
+
+    setStatus("PROFILE LOADED SUCCESSFULLY.");
+
   } catch (error) {
-    status.textContent = error.message;
+
+    console.error("PROFILE LOAD ERROR:", error);
+
+    setStatus(
+      "LOAD FAILED: " + error.message,
+      "error"
+    );
   }
 });
 
 // LIVE PREVIEW
+
 Object.values(elements).forEach(element => {
   element.addEventListener("input", updatePreview);
 });
 
+// FRAME BUTTONS
+
 document.querySelectorAll(".frame-option").forEach(button => {
+
   button.addEventListener("click", () => {
+
     design.frame = button.dataset.frame;
+
     updatePreview();
+
+    setStatus(button.dataset.frame.toUpperCase() + " FRAME SELECTED.");
   });
+
 });
 
-// SAVE TO FIREBASE
-saveButton.addEventListener("click", async () => {
+// SAVE FUNCTION
+
+async function saveDesign() {
+
   if (!currentUser) {
-    status.textContent = "PLEASE LOG IN FIRST.";
+    setStatus("PLEASE LOG IN FIRST.", "error");
     return;
   }
 
   updatePreview();
 
   const displayName = elements.displayName.value.trim();
+
   const username = elements.username.value.trim()
     .toLowerCase()
     .replace(/^@/, "");
+
   const bio = elements.bio.value.trim();
 
   if (!displayName || !username) {
-    status.textContent = "NAME AND USERNAME ARE REQUIRED.";
+    setStatus("NAME AND USERNAME ARE REQUIRED.", "error");
     return;
   }
 
   if (!/^[a-z0-9_]{3,20}$/.test(username)) {
-    status.textContent = "USERNAME MUST BE 3 TO 20 CHARACTERS.";
+    setStatus("USERNAME MUST BE 3 TO 20 CHARACTERS.", "error");
     return;
   }
 
   if (bio.length > 250) {
-    status.textContent = "BIO MUST BE UNDER 250 CHARACTERS.";
+    setStatus("BIO MUST BE UNDER 250 CHARACTERS.", "error");
     return;
   }
 
@@ -596,70 +667,92 @@ saveButton.addEventListener("click", async () => {
     design.bannerURL &&
     !design.bannerURL.startsWith("https://")
   ) {
-    status.textContent = "BANNER URL MUST USE HTTPS.";
+    setStatus("BANNER URL MUST USE HTTPS.", "error");
     return;
   }
 
-  
-saveButton.disabled = true;
-status.textContent = "SAVING TO FIREBASE...";
+  saveButton.disabled = true;
+  resetButton.disabled = true;
 
-try {
-  const userRef = doc(db, "users", currentUser.uid);
-  const publicRef = doc(db, "publicUsers", currentUser.uid);
+  setStatus("SAVING YOUR DESIGN...", "loading");
 
-  const profileFX = {
-    backgroundColor: design.backgroundColor,
-    accentColor: design.accentColor,
-    bannerURL: design.bannerURL,
-    frame: design.frame
-  };
+  try {
 
-  await updateDoc(userRef, {
-    displayName,
-    username,
-    bio,
-    profileFX
-  });
+    const userRef = doc(db, "users", currentUser.uid);
+    const publicRef = doc(db, "publicUsers", currentUser.uid);
 
-  if (currentUser.displayName !== displayName) {
-    await updateProfile(currentUser, { displayName });
+    const profileFX = {
+      backgroundColor: design.backgroundColor,
+      accentColor: design.accentColor,
+      bannerURL: design.bannerURL,
+      frame: design.frame
+    };
+
+    await updateDoc(userRef, {
+      displayName,
+      username,
+      bio,
+      profileFX
+    });
+
+    if (currentUser.displayName !== displayName) {
+      await updateProfile(currentUser, {
+        displayName
+      });
+    }
+
+    await setDoc(publicRef, {
+      displayName,
+      username,
+      bio,
+      profilePicture: profileData.profilePicture || "",
+      banner: profileData.banner || "",
+      profileFX
+    }, { merge: true });
+
+    profileData = {
+      ...profileData,
+      displayName,
+      username,
+      bio,
+      profileFX
+    };
+
+    design = {
+      ...design,
+      ...profileFX
+    };
+
+    setStatus("DESIGN SAVED SUCCESSFULLY!");
+
+  } catch (error) {
+
+    console.error("PROFILE FX SAVE ERROR:", error);
+
+    setStatus(
+      "SAVE FAILED: " + (error.code || "") + " " + error.message,
+      "error"
+    );
+
+  } finally {
+
+    saveButton.disabled = false;
+    resetButton.disabled = false;
+
   }
-
-  await setDoc(publicRef, {
-    displayName,
-    username,
-    bio,
-    profilePicture: profileData.profilePicture || "",
-    banner: profileData.banner || "",
-    profileFX
-  }, { merge: true });
-
-  profileData = {
-    ...profileData,
-    displayName,
-    username,
-    bio,
-    profileFX
-  };
-
-  status.textContent = "DESIGN SAVED SUCCESSFULLY!";
-
-} catch (error) {
-  console.error("PROFILE FX SAVE ERROR:", error);
-
-  status.textContent =
-    "SAVE FAILED: " + error.code + " | " + error.message;
-
-} finally {
-  saveButton.disabled = false;
 }
-});
 
+saveButton.addEventListener("click", saveDesign);
 
-// RESET DESIGN
-document.getElementById("resetButton").addEventListener("click", () => {
-  if (!confirm("Reset your profile design?")) return;
+// RESET BUTTON
+
+resetButton.addEventListener("click", async () => {
+
+  const confirmed = confirm(
+    "Reset your profile design to the default settings?"
+  );
+
+  if (!confirmed) return;
 
   design = { ...defaults };
 
@@ -669,8 +762,11 @@ document.getElementById("resetButton").addEventListener("click", () => {
 
   updatePreview();
 
-  status.textContent = "DEFAULT DESIGN LOADED. PRESS SAVE TO KEEP IT.";
+  setStatus("DEFAULT DESIGN LOADED. PRESS SAVE TO APPLY IT.");
+
 });
+
+console.log("AFTER DARK PROFILE FX STUDIO LOADED");
 
 </script>
 
