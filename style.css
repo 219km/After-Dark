@@ -1106,3 +1106,43 @@ body {
     padding-bottom: 110px;
   }
 }
+
+
+/* BOTTOM NAV SIZE FIX */
+
+.bottom-nav {
+  min-height: 75px;
+  height: 85px;
+  padding: 5px 12px;
+  border-radius: 20px 20px 0 0;
+}
+
+.bottom-link {
+  min-width: 65px;
+  padding: 8px;
+  gap: 5px;
+  font-size: 11px;
+}
+
+.bottom-link span {
+  font-size: 25px;
+}
+
+@media (max-width: 700px) {
+  .bottom-nav {
+    height: 70px;
+    min-height: 70px;
+    padding: 5px;
+  }
+
+  .bottom-link {
+    min-width: 65px;
+    padding: 6px 4px;
+    font-size: 9px;
+    gap: 5px;
+  }
+
+  .bottom-link span {
+    font-size: 23px;
+  }
+}
