@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "after-dark-v1";
+const CACHE_NAME = "after-dark-v2";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
