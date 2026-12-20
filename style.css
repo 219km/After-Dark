@@ -1030,3 +1030,79 @@ body {
     margin-bottom: 35px;
   }
 }
+
+
+/* AFTER DARK BOTTOM NAVIGATION */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 145px;
+  background: #100914;
+  border-top: 2px solid #302035;
+  border-radius: 0 0 35px 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 15px 10px;
+  z-index: 9999;
+}
+
+.bottom-link {
+  color: #b9adbf;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-width: 90px;
+  padding: 20px 12px;
+  border-radius: 30px;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+.bottom-link span {
+  font-size: 42px;
+  line-height: 1;
+}
+
+.bottom-link.active {
+  background: #291522;
+  color: #ff315e;
+}
+
+.bottom-link:hover {
+  color: #ff315e;
+}
+
+body {
+  padding-bottom: 165px;
+}
+
+@media (max-width: 700px) {
+  .bottom-nav {
+    min-height: 95px;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+
+  .bottom-link {
+    min-width: 75px;
+    padding: 12px 8px;
+    font-size: 10px;
+    gap: 10px;
+  }
+
+  .bottom-link span {
+    font-size: 29px;
+  }
+
+  body {
+    padding-bottom: 110px;
+  }
+}
