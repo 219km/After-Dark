@@ -799,3 +799,57 @@ footer {
     padding: 10px;
   }
 }
+/* AFTER DARK MOBILE NAV FIX */
+
+.bottom-nav {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 76px !important;
+  min-height: 76px !important;
+  padding: 7px 2px !important;
+
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+
+  background: #100914 !important;
+  border-top: 1px solid #302038 !important;
+  border-radius: 18px 18px 0 0 !important;
+
+  overflow: hidden !important;
+  z-index: 99999 !important;
+}
+
+.bottom-nav .bottom-link {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 4px 0 !important;
+
+  color: #bbaec9 !important;
+  text-decoration: none !important;
+  font-size: 7px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+
+.bottom-nav .bottom-link span {
+  display: block !important;
+  font-size: 19px !important;
+  line-height: 22px !important;
+}
+
+.bottom-nav .bottom-link.active {
+  color: #ff315e !important;
+}
+
+body {
+  padding-bottom: 90px !important;
+}
