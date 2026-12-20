@@ -2,22 +2,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  
-<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AFTER DARK</title>
+
+  <title>AFTER DARK 2.0</title>
 
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#09050e">
-  
+
   <meta name="theme-color" content="#09050e">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 
-</head>
 <body>
 
 <script>
@@ -29,120 +26,227 @@
   }
 </script>
 
-<header>
-  <h1>AFTER DARK</h1>
-  <p>WELCOME TO THE UNKNOWN.</p>
-</header>
+<div class="app-layout">
 
-<nav>
-  <a href="index.html">HOME</a>
-  <a href="discover.html">DISCOVER</a>
-  <a href="jjk.html">JUJUTSU KAISEN</a>
-  <a href="fnaf.html">FNAF</a>
-  <a href="arcade.html">ARCADE</a>
-  <a href="plugins.html">PLUGINS</a>
-  <a href="profile.html">PROFILE</a>
-  <a href="#about">ABOUT</a>
-</nav>
-</main>
-  <section class="welcome">
-    <h2>ENTER AFTER DARK</h2>
-    <p>Your home for anime, horror and everything in between.</p>
-    <button onclick="welcomeMessage()">ENTER</button>
-  </section>
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
 
-  <section class="featured">
-    <h2>FEATURED UNIVERSES</h2>
+    <div class="sidebar-logo">
+      <h1>AFTER DARK</h1>
+      <span>YOUR WORLD. YOUR PEOPLE.</span>
+    </div>
 
-    <a href="jjk.html" class="card universe-card">
-      <h3>JUJUTSU KAISEN</h3>
-      <p>Explore the world of curses.</p>
-    </a>
+    <div class="sidebar-menu">
 
-    <a href="fnaf.html" class="card universe-card">
-      <h3>FIVE NIGHTS AT FREDDY'S</h3>
-      <p>Some things are better left unknown.</p>
-    </a>
+      <p class="sidebar-label">MENU</p>
 
-  </section>
-
-  <section class="featured">
-    <h2>THE CHARACTER ARCHIVE</h2>
-    <p class="subtitle">EXPLORE YOUR FAVORITE UNIVERSES</p>
-
-    <div class="gallery">
-
-      <a href="megumi.html" class="character">
-        <img src="https://placehold.co/300x400/171717/813bff?text=MEGUMI" alt="Megumi">
-        <h3>MEGUMI FUSHIGURO</h3>
-        <p>JUJUTSU KAISEN</p>
+      <a href="#feed" class="sidebar-link active">
+        <span>⌂</span> FEED
       </a>
 
-      <div class="character">
-        <img src="https://placehold.co/300x400/171717/813bff?text=GOJO" alt="Gojo">
-        <h3>SATORU GOJO</h3>
-        <p>JUJUTSU KAISEN</p>
-      </div>
+      <a href="#post" class="sidebar-link">
+        <span>＋</span> POST
+      </a>
 
-      <div class="character">
-        <img src="https://placehold.co/300x400/171717/813bff?text=YUJI" alt="Yuji">
-        <h3>YUJI ITADORI</h3>
-        <p>JUJUTSU KAISEN</p>
-      </div>
+      <a href="#servers" class="sidebar-link">
+        <span>▤</span> SERVERS
+      </a>
 
-      <div class="character">
-        <img src="https://placehold.co/300x400/171717/813bff?text=FREDDY" alt="Freddy">
-        <h3>FREDDY FAZBEAR</h3>
-        <p>FIVE NIGHTS AT FREDDY'S</p>
-      </div>
+      <a href="profile.html" class="sidebar-link">
+        <span>◉</span> PROFILE
+      </a>
 
-    </div>
-  </section>
-
-  <section class="community-hub">
-
-    <h2>AFTER DARK COMMUNITY</h2>
-    <p class="hub-subtitle">YOUR WORLD. YOUR COMMUNITY.</p>
-
-    <div class="hub-grid">
-
-      <div class="hub-card">
-        <span>01</span>
-        <h3>PLAYER ACTIVITY</h3>
-        <p>See what's happening across AFTER DARK.</p>
-        <a href="discovery.html">EXPLORE</a>
-      </div>
-
-      <div class="hub-card">
-        <span>02</span>
-        <h3>ANNOUNCEMENTS</h3>
-        <p>Stay updated with the latest platform news.</p>
-        <a href="discovery.html">VIEW UPDATES</a>
-      </div>
-
-      <div class="hub-card">
-        <span>03</span>
-        <h3>POPULAR WORLDS</h3>
-        <p>Jump into your favorite universes.</p>
-        <a href="discovery.html">DISCOVER</a>
-      </div>
+      <a href="#streaks" class="sidebar-link">
+        <span>♨</span> STREAKS
+      </a>
 
     </div>
 
-  </section>
+    <div class="sidebar-bottom">
+      <a href="plugins.html" class="sidebar-link">
+        <span>✧</span> PLUGINS
+      </a>
 
-</main>
+      <a href="account.html" class="sidebar-link">
+        <span>⚙</span> SETTINGS
+      </a>
 
-<footer id="about">
-  <p>AFTER DARK © 2026</p>
-  <p>WELCOME TO THE UNKNOWN.</p>
-</footer>
+      <p>AFTER DARK © 2026</p>
+    </div>
+
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h2>WELCOME BACK.</h2>
+        <p>YOUR WORLD IS WAITING.</p>
+      </div>
+
+      <a href="messages.html" class="messages-button">
+        MESSAGES
+      </a>
+    </header>
+
+
+    <!-- FEED -->
+    <section id="feed" class="dashboard-section">
+
+      <div class="section-heading">
+        <div>
+          <h2>YOUR FEED</h2>
+          <p>SEE WHAT'S HAPPENING.</p>
+        </div>
+      </div>
+
+      <div class="feed-card">
+        <h3>WELCOME TO AFTER DARK 2.0</h3>
+        <p>
+          A new place to connect, share, discover
+          and build your own communities.
+        </p>
+      </div>
+
+      <h2>EXPLORE YOUR UNIVERSES</h2>
+
+      <div class="universe-grid">
+
+        <a href="jjk.html" class="universe-card">
+          <h3>JUJUTSU KAISEN</h3>
+          <p>Explore the world of curses.</p>
+        </a>
+
+        <a href="fnaf.html" class="universe-card">
+          <h3>FIVE NIGHTS AT FREDDY'S</h3>
+          <p>Some things are better left unknown.</p>
+        </a>
+
+      </div>
+
+      <h2>CHARACTER ARCHIVE</h2>
+
+      <div class="gallery">
+
+        <a href="megumi.html" class="character">
+          <img src="https://placehold.co/300x400/171717/813bff?text=MEGUMI" alt="Megumi">
+          <h3>MEGUMI FUSHIGURO</h3>
+        </a>
+
+        <div class="character">
+          <img src="https://placehold.co/300x400/171717/813bff?text=GOJO" alt="Gojo">
+          <h3>SATORU GOJO</h3>
+        </div>
+
+        <div class="character">
+          <img src="https://placehold.co/300x400/171717/813bff?text=YUJI" alt="Yuji">
+          <h3>YUJI ITADORI</h3>
+        </div>
+
+        <div class="character">
+          <img src="https://placehold.co/300x400/171717/813bff?text=FREDDY" alt="Freddy">
+          <h3>FREDDY FAZBEAR</h3>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- POST -->
+    <section id="post" class="dashboard-section">
+
+      <h2>CREATE A POST</h2>
+      <p>SHARE SOMETHING WITH YOUR COMMUNITY.</p>
+
+      <div class="dashboard-card">
+        <h3>YOUR NEXT POST STARTS HERE.</h3>
+        <p>Photo, video and text posting will be added here.</p>
+      </div>
+
+    </section>
+
+
+    <!-- SERVERS -->
+    <section id="servers" class="dashboard-section">
+
+      <h2>YOUR SERVERS</h2>
+      <p>FIND YOUR PEOPLE. BUILD YOUR COMMUNITY.</p>
+
+      <div class="server-options">
+
+        <div class="server-option">
+          <span>＋</span>
+          <h3>CREATE A SERVER</h3>
+          <p>Build your own community from scratch.</p>
+        </div>
+
+        <div class="server-option">
+          <span>↗</span>
+          <h3>JOIN A SERVER</h3>
+          <p>Join a community using an invite code.</p>
+        </div>
+
+        <div class="server-option">
+          <span>▤</span>
+          <h3>VIEW SERVERS</h3>
+          <p>Explore the servers you've joined.</p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- STREAKS -->
+    <section id="streaks" class="dashboard-section">
+
+      <h2>YOUR STREAKS</h2>
+      <p>KEEP YOUR AFTER DARK ACTIVITY GOING.</p>
+
+      <div class="dashboard-card">
+        <h3>YOUR ACTIVITY</h3>
+        <p>Your streak tracking will live here.</p>
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="right-sidebar">
+
+    <div class="right-panel">
+      <h3>YOUR ACTIVITY</h3>
+      <p>Welcome to your AFTER DARK dashboard.</p>
+    </div>
+
+    <div class="right-panel">
+      <h3>QUICK ACCESS</h3>
+      <a href="discover.html">DISCOVER</a>
+      <a href="arcade.html">ARCADE</a>
+      <a href="messages.html">MESSAGES</a>
+    </div>
+
+    <div class="right-panel">
+      <h3>COMMUNITY</h3>
+      <p>Your communities will appear here.</p>
+    </div>
+
+  </aside>
+
+</div>
+
+
+<script src="./script.js"></script>
 
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("AFTER DARK is ready!"))
       .catch(error => console.error("Service worker error:", error));
   });
 }
