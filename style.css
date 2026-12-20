@@ -853,3 +853,59 @@ footer {
 body {
   padding-bottom: 90px !important;
 }
+/* FINAL AFTER DARK NAVIGATION */
+
+.bottom-nav {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 72px !important;
+  min-height: 72px !important;
+
+  display: grid !important;
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+
+  padding: 5px !important;
+  gap: 0 !important;
+  box-sizing: border-box !important;
+
+  background: #100914 !important;
+  border-top: 1px solid #302035 !important;
+  border-radius: 16px 16px 0 0 !important;
+  z-index: 99999 !important;
+}
+
+.bottom-nav .bottom-link {
+  min-width: 0 !important;
+  width: 100% !important;
+  height: 60px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+
+  padding: 2px !important;
+  font-size: 7px !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+
+  color: #b9adbf !important;
+  text-decoration: none !important;
+}
+
+.bottom-nav .bottom-link span {
+  font-size: 19px !important;
+  line-height: 1 !important;
+}
+
+.bottom-nav .bottom-link.active {
+  color: #ff315e !important;
+  background: #291522 !important;
+}
+
+body {
+  padding-bottom: 85px !important;
+}
