@@ -2,244 +2,354 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>AFTER DARK 2.0</title>
+<title>AFTER DARK 2.0</title>
 
-  <link rel="stylesheet" href="style.css">
-  <link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="./manifest.json">
 
-  <meta name="theme-color" content="#09050e">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#09050e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 </head>
 
 <body>
 
 <script>
-  if (sessionStorage.getItem("afterDarkLoader") === "1") {
-    sessionStorage.removeItem("afterDarkLoader");
-  } else {
-    sessionStorage.setItem("afterDarkLoader", "1");
-    window.location.replace("loading.html");
-  }
+if (sessionStorage.getItem("afterDarkLoader") === "1") {
+  sessionStorage.removeItem("afterDarkLoader");
+} else {
+  sessionStorage.setItem("afterDarkLoader", "1");
+  window.location.replace("loading.html");
+}
 </script>
 
 <div class="app-layout">
 
-  <!-- LEFT SIDEBAR -->
-  <aside class="sidebar">
+<!-- LEFT SIDEBAR -->
 
-    <div class="sidebar-logo">
-      <h1>AFTER DARK</h1>
-      <span>YOUR WORLD. YOUR PEOPLE.</span>
+<aside class="sidebar">
+
+  <div class="sidebar-logo">
+    <h1>AFTER DARK</h1>
+    <span>YOUR WORLD. YOUR PEOPLE.</span>
+  </div>
+
+  <p class="sidebar-label">MAIN MENU</p>
+
+  <div class="sidebar-menu">
+
+    <a href="#feed" class="sidebar-link active">
+      <span>⌂</span> HOME
+    </a>
+
+    <a href="discover.html" class="sidebar-link">
+      <span>⌕</span> DISCOVER
+    </a>
+
+    <a href="#post" class="sidebar-link">
+      <span>＋</span> CREATE
+    </a>
+
+    <a href="arcade.html" class="sidebar-link">
+      <span>♧</span> ARCADE
+    </a>
+
+    <a href="#servers" class="sidebar-link">
+      <span>▤</span> COMMUNITIES
+    </a>
+
+    <a href="messages.html" class="sidebar-link">
+      <span>✉</span> MESSAGES
+    </a>
+
+    <a href="profile.html" class="sidebar-link">
+      <span>◉</span> PROFILE
+    </a>
+
+  </div>
+
+  <div class="sidebar-bottom">
+
+    <p class="sidebar-label">PERSONALIZE</p>
+
+    <a href="plugins.html" class="sidebar-link">
+      <span>✧</span> PLUGINS
+    </a>
+
+    <a href="account.html" class="sidebar-link">
+      <span>⚙</span> SETTINGS
+    </a>
+
+    <p>AFTER DARK © 2026</p>
+
+  </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content">
+
+  <!-- TOP BAR -->
+
+  <header class="topbar">
+
+    <div>
+      <h2>WELCOME TO AFTER DARK.</h2>
+      <p>YOUR WORLD IS WAITING.</p>
     </div>
 
-    <div class="sidebar-menu">
+    <a href="messages.html" class="messages-button">
+      MESSAGES
+    </a>
 
-      <p class="sidebar-label">MENU</p>
+  </header>
 
-      <a href="#feed" class="sidebar-link active">
-        <span>⌂</span> FEED
-      </a>
 
-      <a href="#post" class="sidebar-link">
-        <span>＋</span> POST
-      </a>
+  <!-- WELCOME SECTION -->
 
-      <a href="#servers" class="sidebar-link">
-        <span>▤</span> SERVERS
-      </a>
+  <section id="feed" class="dashboard-section">
 
-      <a href="profile.html" class="sidebar-link">
-        <span>◉</span> PROFILE
-      </a>
+    <div class="feed-card">
 
-      <a href="#streaks" class="sidebar-link">
-        <span>♨</span> STREAKS
+      <p class="subtitle">THE NEXT GENERATION STARTS HERE</p>
+
+      <h3>WELCOME TO YOUR NEW WORLD.</h3>
+
+      <p>
+        Discover communities, meet new people,
+        share your creativity and create your own
+        corner of the internet.
+      </p>
+
+      <br>
+
+      <a href="discover.html" class="messages-button">
+        EXPLORE AFTER DARK
       </a>
 
     </div>
 
-    <div class="sidebar-bottom">
-      <a href="plugins.html" class="sidebar-link">
-        <span>✧</span> PLUGINS
-      </a>
+  </section>
 
-      <a href="account.html" class="sidebar-link">
-        <span>⚙</span> SETTINGS
-      </a>
 
-      <p>AFTER DARK © 2026</p>
+  <!-- UNIVERSES -->
+
+  <section class="dashboard-section">
+
+    <div class="section-heading">
+      <h2>EXPLORE UNIVERSES</h2>
+      <p>STEP INTO YOUR FAVORITE WORLDS.</p>
     </div>
 
-  </aside>
+    <div class="universe-grid">
 
-
-  <!-- MAIN CONTENT -->
-  <main class="main-content">
-
-    <header class="topbar">
-      <div>
-        <h2>WELCOME BACK.</h2>
-        <p>YOUR WORLD IS WAITING.</p>
-      </div>
-
-      <a href="messages.html" class="messages-button">
-        MESSAGES
+      <a href="jjk.html" class="universe-card">
+        <h3>JUJUTSU KAISEN</h3>
+        <p>Enter the world of curses.</p>
       </a>
-    </header>
+
+      <a href="fnaf.html" class="universe-card">
+        <h3>FIVE NIGHTS AT FREDDY'S</h3>
+        <p>Survive the night.</p>
+      </a>
+
+    </div>
+
+  </section>
 
 
-    <!-- FEED -->
-    <section id="feed" class="dashboard-section">
+  <!-- CHARACTER ARCHIVE -->
 
-      <div class="section-heading">
-        <div>
-          <h2>YOUR FEED</h2>
-          <p>SEE WHAT'S HAPPENING.</p>
-        </div>
-      </div>
+  <section class="dashboard-section">
 
-      <div class="feed-card">
-        <h3>WELCOME TO AFTER DARK 2.0</h3>
-        <p>
-          A new place to connect, share, discover
-          and build your own communities.
-        </p>
-      </div>
-
-      <h2>EXPLORE YOUR UNIVERSES</h2>
-
-      <div class="universe-grid">
-
-        <a href="jjk.html" class="universe-card">
-          <h3>JUJUTSU KAISEN</h3>
-          <p>Explore the world of curses.</p>
-        </a>
-
-        <a href="fnaf.html" class="universe-card">
-          <h3>FIVE NIGHTS AT FREDDY'S</h3>
-          <p>Some things are better left unknown.</p>
-        </a>
-
-      </div>
-
+    <div class="section-heading">
       <h2>CHARACTER ARCHIVE</h2>
-
-      <div class="gallery">
-
-        <a href="megumi.html" class="character">
-          <img src="https://placehold.co/300x400/171717/813bff?text=MEGUMI" alt="Megumi">
-          <h3>MEGUMI FUSHIGURO</h3>
-        </a>
-
-        <div class="character">
-          <img src="https://placehold.co/300x400/171717/813bff?text=GOJO" alt="Gojo">
-          <h3>SATORU GOJO</h3>
-        </div>
-
-        <div class="character">
-          <img src="https://placehold.co/300x400/171717/813bff?text=YUJI" alt="Yuji">
-          <h3>YUJI ITADORI</h3>
-        </div>
-
-        <div class="character">
-          <img src="https://placehold.co/300x400/171717/813bff?text=FREDDY" alt="Freddy">
-          <h3>FREDDY FAZBEAR</h3>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- POST -->
-    <section id="post" class="dashboard-section">
-
-      <h2>CREATE A POST</h2>
-      <p>SHARE SOMETHING WITH YOUR COMMUNITY.</p>
-
-      <div class="dashboard-card">
-        <h3>YOUR NEXT POST STARTS HERE.</h3>
-        <p>Photo, video and text posting will be added here.</p>
-      </div>
-
-    </section>
-
-
-    <!-- SERVERS -->
-    <section id="servers" class="dashboard-section">
-
-      <h2>YOUR SERVERS</h2>
-      <p>FIND YOUR PEOPLE. BUILD YOUR COMMUNITY.</p>
-
-      <div class="server-options">
-
-        <div class="server-option">
-          <span>＋</span>
-          <h3>CREATE A SERVER</h3>
-          <p>Build your own community from scratch.</p>
-        </div>
-
-        <div class="server-option">
-          <span>↗</span>
-          <h3>JOIN A SERVER</h3>
-          <p>Join a community using an invite code.</p>
-        </div>
-
-        <div class="server-option">
-          <span>▤</span>
-          <h3>VIEW SERVERS</h3>
-          <p>Explore the servers you've joined.</p>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- STREAKS -->
-    <section id="streaks" class="dashboard-section">
-
-      <h2>YOUR STREAKS</h2>
-      <p>KEEP YOUR AFTER DARK ACTIVITY GOING.</p>
-
-      <div class="dashboard-card">
-        <h3>YOUR ACTIVITY</h3>
-        <p>Your streak tracking will live here.</p>
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- RIGHT SIDEBAR -->
-  <aside class="right-sidebar">
-
-    <div class="right-panel">
-      <h3>YOUR ACTIVITY</h3>
-      <p>Welcome to your AFTER DARK dashboard.</p>
+      <p>DISCOVER YOUR FAVORITES.</p>
     </div>
 
-    <div class="right-panel">
-      <h3>QUICK ACCESS</h3>
-      <a href="discover.html">DISCOVER</a>
-      <a href="arcade.html">ARCADE</a>
-      <a href="messages.html">MESSAGES</a>
+    <div class="gallery">
+
+      <a href="megumi.html" class="character">
+        <img src="https://placehold.co/300x400/171717/813bff?text=MEGUMI" alt="Megumi">
+        <h3>MEGUMI FUSHIGURO</h3>
+      </a>
+
+      <div class="character">
+        <img src="https://placehold.co/300x400/171717/813bff?text=GOJO" alt="Gojo">
+        <h3>SATORU GOJO</h3>
+      </div>
+
+      <div class="character">
+        <img src="https://placehold.co/300x400/171717/813bff?text=YUJI" alt="Yuji">
+        <h3>YUJI ITADORI</h3>
+      </div>
+
+      <div class="character">
+        <img src="https://placehold.co/300x400/171717/813bff?text=FREDDY" alt="Freddy">
+        <h3>FREDDY FAZBEAR</h3>
+      </div>
+
     </div>
 
-    <div class="right-panel">
-      <h3>COMMUNITY</h3>
-      <p>Your communities will appear here.</p>
+  </section>
+
+
+  <!-- CREATE POST -->
+
+  <section id="post" class="dashboard-section">
+
+    <div class="section-heading">
+      <h2>CREATE SOMETHING.</h2>
+      <p>YOUR SPACE. YOUR VOICE.</p>
     </div>
 
-  </aside>
+    <div class="dashboard-card">
+
+      <h3>WHAT'S ON YOUR MIND?</h3>
+
+      <p>
+        Share your thoughts, creativity and
+        experiences with the AFTER DARK community.
+      </p>
+
+      <br>
+
+      <a href="discover.html" class="messages-button">
+        EXPLORE COMMUNITY
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- COMMUNITIES -->
+
+  <section id="servers" class="dashboard-section">
+
+    <div class="section-heading">
+      <h2>COMMUNITY HUB</h2>
+      <p>FIND YOUR PEOPLE.</p>
+    </div>
+
+    <div class="server-options">
+
+      <div class="server-option">
+        <span>＋</span>
+        <h3>CREATE A SERVER</h3>
+        <p>Build your own community.</p>
+      </div>
+
+      <div class="server-option">
+        <span>↗</span>
+        <h3>JOIN A SERVER</h3>
+        <p>Discover new communities.</p>
+      </div>
+
+      <div class="server-option">
+        <span>▤</span>
+        <h3>YOUR SERVERS</h3>
+        <p>Visit your communities.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- STREAKS -->
+
+  <section id="streaks" class="dashboard-section">
+
+    <div class="section-heading">
+      <h2>YOUR ACTIVITY</h2>
+      <p>YOUR AFTER DARK JOURNEY.</p>
+    </div>
+
+    <div class="dashboard-card">
+
+      <h3>KEEP SHOWING UP.</h3>
+
+      <p>
+        Your activity and streak features will
+        appear here.
+      </p>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- RIGHT SIDEBAR -->
+
+<aside class="right-sidebar">
+
+  <div class="right-panel">
+
+    <h3>YOUR PROFILE</h3>
+
+    <p>
+      Welcome back to AFTER DARK.
+      Your personal space is waiting.
+    </p>
+
+    <a href="profile.html">VIEW YOUR PROFILE ↗</a>
+
+  </div>
+
+
+  <div class="right-panel">
+
+    <h3>QUICK ACCESS</h3>
+
+    <a href="discover.html">DISCOVER</a>
+
+    <a href="arcade.html">ARCADE</a>
+
+    <a href="messages.html">MESSAGES</a>
+
+    <a href="plugins.html">PLUGINS</a>
+
+  </div>
+
+
+  <div class="right-panel">
+
+    <h3>YOUR COMMUNITIES</h3>
+
+    <p>
+      Your communities will appear here.
+    </p>
+
+    <a href="#servers">EXPLORE COMMUNITIES ↗</a>
+
+  </div>
+
+
+  <div class="right-panel">
+
+    <h3>AFTER DARK 2.0</h3>
+
+    <p>
+      A world built around you.
+    </p>
+
+  </div>
+
+</aside>
 
 </div>
 
+
+<!-- EXISTING SCRIPTS -->
 
 <script src="./script.js"></script>
 
